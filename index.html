@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codebook by Syeda — ScratchJr, Scratch, Python &amp; AI Basics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%93%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF6EC;
+    --paper-line:#E7DFCB;
+    --ink:#2B2A28;
+    --ink-soft:#6B6355;
+    --card:#FFFFFF;
+    --ring:#C9BFA8;
+
+    --jr:#FF9F1C;
+    --jr-dark:#D97F00;
+    --jr-tint:#FFF1DC;
+
+    --scratch:#2EC4B6;
+    --scratch-dark:#1B9C8F;
+    --scratch-tint:#E1F8F5;
+
+    --py:#2F6FA5;
+    --py-dark:#1F4E78;
+    --py-gold:#FFC93C;
+    --py-tint:#E8F1FA;
+
+    --ai:#8E5CD9;
+    --ai-dark:#6A3FB5;
+    --ai-tint:#F1EAFB;
+
+    --pg:#3B6E8F;
+    --pg-dark:#274A61;
+    --pg-tint:#E7F1F6;
+
+    --mp:#C2255C;
+    --mp-dark:#96173F;
+    --mp-tint:#FBE4ED;
+
+    --ab:#0E8C7F;
+    --ab-dark:#0A665C;
+    --ab-tint:#E1F5F2;
+
+    --good:#3AA655;
+    --warn:#D8503C;
+    --shadow: 0 10px 30px rgba(40,30,10,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, var(--paper-line) 1px, transparent 1px) 0 0/24px 24px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    min-height:100vh;
+  }
+  h1,h2,h3,.display{ font-family:'Baloo 2', sans-serif; }
+  code, pre, .mono, textarea.code, .code-editor{ font-family:'JetBrains Mono', monospace; }
+
+  /* ---------- App shell ---------- */
+  .app{
+    max-width:1180px;
+    margin:0 auto;
+    padding:22px 18px 60px;
+  }
+  .masthead{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:6px 4px 22px;
+  }
+  .masthead .badge{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(155deg,var(--jr),var(--scratch) 55%,var(--py));
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px; box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+  .masthead h1{
+    font-size:clamp(22px,4vw,32px);
+    margin:0;
+    line-height:1.15;
+  }
+  .masthead p{
+    margin:2px 0 0;
+    color:var(--ink-soft);
+    font-weight:700;
+    font-size:14px;
+  }
+
+  /* ---------- Binder layout ---------- */
+  .binder{
+    display:flex;
+    align-items:flex-start;
+    gap:0;
+  }
+  .spine{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding-top:34px;
+    flex-shrink:0;
+    width:126px;
+  }
+  @media (max-width:720px){
+    .binder{flex-direction:column;}
+    .spine{
+      flex-direction:row;
+      width:100%;
+      padding-top:0;
+      gap:8px;
+      overflow-x:auto;
+      margin-bottom:14px;
+    }
+  }
+  .tab-btn{
+    border:none;
+    cursor:pointer;
+    text-align:left;
+    padding:14px 14px 14px 18px;
+    border-radius:14px 4px 4px 14px;
+    font-family:'Baloo 2';
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    opacity:.62;
+    transform:translateX(0);
+    transition:opacity .18s ease, transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 4px 0 rgba(0,0,0,0.12);
+    white-space:nowrap;
+  }
+  .tab-btn .emoji{font-size:20px;}
+  .tab-btn:hover{opacity:.85;}
+  .tab-btn.active{
+    opacity:1;
+    transform:translateX(10px);
+    box-shadow:0 6px 14px rgba(0,0,0,0.16);
+  }
+  @media (max-width:720px){
+    .tab-btn.active{transform:translateY(-2px);}
+  }
+  .tab-btn[data-track="jr"]{background:linear-gradient(135deg,var(--jr),var(--jr-dark));}
+  .tab-btn[data-track="scratch"]{background:linear-gradient(135deg,var(--scratch),var(--scratch-dark));}
+  .tab-btn[data-track="python"]{background:linear-gradient(135deg,var(--py),var(--py-dark));}
+  .tab-btn[data-track="ai"]{background:linear-gradient(135deg,var(--ai),var(--ai-dark));}
+  .tab-btn[data-track="playground"]{background:linear-gradient(135deg,var(--pg),var(--pg-dark));}
+  .tab-btn[data-track="miniai"]{background:linear-gradient(135deg,var(--mp),var(--mp-dark));}
+
+  .page-card{
+    flex:1;
+    background:var(--card);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    min-width:0;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+  .rings{
+    position:absolute;
+    top:14px;left:0;right:0;
+    display:flex;
+    justify-content:center;
+    gap:26px;
+    pointer-events:none;
+  }
+  .rings span{
+    width:16px;height:16px;border-radius:50%;
+    background:var(--paper);
+    border:3px solid var(--ring);
+  }
+  .track-head{
+    padding:34px 30px 0;
+  }
+  .track-head .eyebrow{
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
+  .track-head h2{
+    margin:4px 0 6px;
+    font-size:26px;
+  }
+  .track-head .sub{
+    color:var(--ink-soft);
+    font-weight:700;
+    font-size:14.5px;
+    margin:0 0 18px;
+  }
+  [data-track-panel="jr"] .eyebrow{color:var(--jr-dark);}
+  [data-track-panel="scratch"] .eyebrow{color:var(--scratch-dark);}
+  [data-track-panel="python"] .eyebrow{color:var(--py-dark);}
+  [data-track-panel="ai"] .eyebrow{color:var(--ai-dark);}
+  [data-track-panel="playground"] .eyebrow{color:var(--pg-dark);}
+  [data-track-panel="miniai"] .eyebrow{color:var(--mp-dark);}
+
+  .subtabs{
+    display:flex;
+    gap:8px;
+    padding:0 30px;
+    border-bottom:2px solid var(--paper-line);
+  }
+  .subtab-btn{
+    border:none;background:none;cursor:pointer;
+    font-family:'Baloo 2';font-weight:700;font-size:14.5px;
+    padding:10px 16px 12px;
+    color:var(--ink-soft);
+    border-bottom:3px solid transparent;
+    margin-bottom:-2px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .subtab-btn:hover{color:var(--ink);}
+  .subtab-btn.active{color:var(--ink);}
+  [data-track-panel="jr"] .subtab-btn.active{border-color:var(--jr);}
+  [data-track-panel="scratch"] .subtab-btn.active{border-color:var(--scratch);}
+  [data-track-panel="python"] .subtab-btn.active{border-color:var(--py);}
+  [data-track-panel="ai"] .subtab-btn.active{border-color:var(--ai);}
+  [data-track-panel="playground"] .subtab-btn.active{border-color:var(--pg);}
+  [data-track-panel="miniai"] .subtab-btn.active{border-color:var(--mp);}
+
+  .panel-body{
+    padding:26px 30px 36px;
+  }
+
+  /* ---------- generic content styles ---------- */
+  .note-block{margin-bottom:22px;}
+  .note-block h3{font-size:17.5px;margin:0 0 8px;}
+  .note-block p{margin:0 0 8px;line-height:1.55;font-size:15px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .chip{
+    display:flex;align-items:center;gap:6px;
+    padding:6px 12px;border-radius:999px;
+    font-size:13px;font-weight:700;color:#fff;
+  }
+  table.ref{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px;}
+  table.ref th, table.ref td{ text-align:left;padding:8px 10px;border-bottom:1px solid var(--paper-line); vertical-align:top;}
+  table.ref th{color:var(--ink-soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
+  table.ref code{background:var(--paper);padding:2px 6px;border-radius:6px;font-size:12.5px;}
+
+  .callout{
+    border-left:4px solid;
+    background:var(--paper);
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    margin:14px 0;
+  }
+  [data-track-panel="jr"] .callout{border-color:var(--jr);}
+  [data-track-panel="scratch"] .callout{border-color:var(--scratch);}
+  [data-track-panel="python"] .callout{border-color:var(--py);}
+  [data-track-panel="ai"] .callout{border-color:var(--ai);}
+  [data-track-panel="playground"] .callout{border-color:var(--pg);}
+  [data-track-panel="miniai"] .callout{border-color:var(--mp);}
+
+  /* Example cards */
+  .example{
+    border:2px solid var(--paper-line);
+    border-radius:14px;
+    margin-bottom:20px;
+    overflow:hidden;
+  }
+  .example-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 14px;
+    background:var(--paper);
+    border-bottom:2px solid var(--paper-line);
+  }
+  .example-head strong{font-size:14.5px;}
+  .example-head .btns{display:flex;gap:6px;}
+  .pill-btn{
+    border:none;cursor:pointer;
+    padding:6px 12px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:12.5px;
+    color:#fff;
+    display:flex;align-items:center;gap:5px;
+  }
+  .pill-btn.ghost{
+    background:transparent;
+    border:2px solid var(--ink-soft);
+    color:var(--ink-soft);
+  }
+  [data-track-panel="jr"] .pill-btn.solid{background:var(--jr-dark);}
+  [data-track-panel="scratch"] .pill-btn.solid{background:var(--scratch-dark);}
+  [data-track-panel="python"] .pill-btn.solid{background:var(--py-dark);}
+  [data-track-panel="ai"] .pill-btn.solid{background:var(--ai-dark);}
+  [data-track-panel="playground"] .pill-btn.solid{background:var(--pg-dark);}
+  [data-track-panel="miniai"] .pill-btn.solid{background:var(--mp-dark);}
+  .example pre{
+    margin:0;padding:14px 16px;
+    font-size:13.5px;line-height:1.6;
+    white-space:pre-wrap;
+    background:#2B2A28;
+    color:#F4EFE2;
+    overflow-x:auto;
+  }
+  .example .what{padding:10px 14px 4px;font-size:13.5px;color:var(--ink-soft);}
+
+  /* Practice layout */
+  .practice-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:860px){ .practice-grid{grid-template-columns:1fr;} }
+
+  .palette{margin-bottom:12px;}
+  .palette .label{font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .palette-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .block-btn{
+    border:none;cursor:pointer;
+    padding:7px 11px;
+    border-radius:9px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#fff;
+  }
+  .block-btn.motion{background:#4C97FF;}
+  .block-btn.looks{background:#9966FF;}
+  .block-btn.sound{background:#CF63CF;}
+  .block-btn.control{background:#FFAB19;color:#403000;}
+  .block-btn.variable{background:#FF8C1A;}
+  .block-btn.sensing{background:#4CBFE6;}
+
+  textarea.code-editor{
+    width:100%;
+    min-height:230px;
+    border:2px solid var(--paper-line);
+    border-radius:12px;
+    padding:14px;
+    font-size:13.5px;
+    line-height:1.6;
+    resize:vertical;
+    color:var(--ink);
+    background:#FFFDF8;
+  }
+  textarea.code-editor:focus{outline:none;border-color:var(--ink-soft);}
+
+  .runbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .run-btn{
+    border:none;cursor:pointer;padding:10px 18px;border-radius:10px;
+    font-family:'Baloo 2';font-weight:700;font-size:14.5px;color:#fff;
+    display:flex;align-items:center;gap:6px;
+  }
+  .run-btn.stop{background:var(--warn);}
+  .run-btn.reset{background:var(--ink-soft);}
+  [data-track-panel="jr"] .run-btn.go{background:var(--jr-dark);}
+  [data-track-panel="scratch"] .run-btn.go{background:var(--scratch-dark);}
+  [data-track-panel="python"] .run-btn.go{background:var(--py-dark);}
+  [data-track-panel="ai"] .run-btn.go{background:var(--ai-dark);}
+  [data-track-panel="playground"] .run-btn.go{background:var(--pg-dark);}
+  [data-track-panel="miniai"] .run-btn.go{background:var(--mp-dark);}
+  .run-btn.explain{background:#5B4636;}
+
+  /* ---------- Sprite & background pickers ---------- */
+  .picker-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;}
+  .picker-group .label{font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .sprite-btns{display:flex;flex-wrap:wrap;gap:6px;}
+  .sprite-btn{
+    border:2px solid var(--paper-line);background:#FFFDF8;cursor:pointer;
+    width:38px;height:38px;border-radius:10px;font-size:19px;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .sprite-btn:hover{transform:translateY(-2px);}
+  .sprite-btn.active{border-color:var(--ink);background:var(--paper);}
+  .bg-btns{display:flex;flex-wrap:wrap;gap:6px;}
+  .bg-btn{
+    border:2px solid var(--paper-line);cursor:pointer;
+    width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .bg-btn:hover{transform:translateY(-2px);}
+  .bg-btn.active{border-color:var(--ink);}
+  .bg-btn[data-bg="plain"]{background:#FFFFFF;}
+  .bg-btn[data-bg="grid"]{background:repeating-linear-gradient(0deg,#eee,#eee 1px,#fff 1px,#fff 8px);}
+  .bg-btn[data-bg="sky"]{background:linear-gradient(180deg,#8FD3FF,#EAF8FF);}
+  .bg-btn[data-bg="park"]{background:linear-gradient(180deg,#BEE8CB,#5FAE6E);}
+  .bg-btn[data-bg="space"]{background:linear-gradient(180deg,#1B1533,#3B2A66);}
+  .bg-btn[data-bg="beach"]{background:linear-gradient(180deg,#BFE8F5,#F3DBA0);}
+
+  .stage{
+    border:2px solid var(--paper-line);
+    border-radius:14px;
+    background:
+      linear-gradient(0deg, rgba(0,0,0,0.02) 1px, transparent 1px) 0 0/100% 22px,
+      linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px) 0 0/22px 100%,
+      #FFFFFF;
+    overflow:hidden;
+  }
+  canvas{display:block;width:100%;height:auto;}
+
+  .varboard{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+  }
+  .var-chip{
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    border-radius:8px;
+    padding:5px 10px;
+    font-size:12.5px;font-weight:700;
+  }
+
+  .console{
+    background:#1E1D1B;
+    color:#EDE7D8;
+    border-radius:12px;
+    padding:14px;
+    font-size:13.5px;
+    min-height:160px;
+    max-height:280px;
+    overflow-y:auto;
+    white-space:pre-wrap;
+    line-height:1.55;
+  }
+  .console .err{color:#FF8B7A;}
+  .console .ok-note{color:#8FE3A6;}
+
+  .hint{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .hidden{display:none !important;}
+  footer.tip{
+    text-align:center;color:var(--ink-soft);font-size:12.5px;padding:24px 10px 0;
+  }
+  ::selection{background:#FFE1A8;}
+
+  /* ---------- Explain-my-code panel ---------- */
+  .explain-box{
+    background:var(--paper);
+    border:2px dashed var(--paper-line);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:12px;
+    font-size:13.5px;
+    line-height:1.6;
+    display:none;
+  }
+  .explain-box.show{display:block;}
+  .explain-box h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  .explain-box ol{margin:0;padding-left:20px;}
+  .explain-box li{margin-bottom:6px;}
+  .explain-box li code{background:#fff;border:1px solid var(--paper-line);padding:1px 5px;border-radius:5px;font-size:12px;}
+
+  /* ---------- Mini AI Project cards ---------- */
+  .quickjump{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 22px;}
+  .quickjump a{
+    text-decoration:none;font-size:12px;font-weight:700;color:var(--mp-dark);
+    background:var(--mp-tint);padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.05);
+  }
+  .quickjump a:hover{background:var(--mp);color:#fff;}
+  .cat-heading{
+    font-family:'Baloo 2';font-size:18px;margin:30px 0 12px;
+    padding-top:6px;border-top:2px solid var(--paper-line);
+    display:flex;align-items:center;gap:8px;
+  }
+  .cat-heading:first-of-type{border-top:none;margin-top:6px;}
+  .project-card{
+    border:2px solid var(--paper-line);
+    border-radius:16px;
+    margin-bottom:22px;
+    overflow:hidden;
+    scroll-margin-top:16px;
+  }
+  .project-head{
+    padding:14px 16px;
+    background:var(--mp-tint);
+    border-bottom:2px solid var(--paper-line);
+  }
+  .project-head .pnum{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--mp-dark);color:#fff;font-size:12px;font-weight:800;
+    margin-right:8px;flex-shrink:0;
+  }
+  .project-head strong{font-size:15.5px;}
+  .project-head .desc{margin:6px 0 0 32px;font-size:13.5px;color:var(--ink-soft);}
+  .project-body{padding:16px;}
+  .project-body textarea.code-editor{min-height:200px;}
+  .try-tip{
+    border-left:4px solid var(--py-gold);
+    background:#FFFBEA;
+    padding:9px 12px;border-radius:8px;
+    font-size:12.5px;margin-top:10px;
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="masthead">
+    <div class="badge">📓</div>
+    <div>
+      <h1>Code Notebook</h1>
+      <p>ScratchJr &middot; Scratch &middot; Python &middot; AI Basics &middot; Playground &middot; 20 Mini AI Projects — notes, examples, and a place to try it yourself</p>
+    </div>
+  </div>
+
+  <div class="binder">
+    <div class="spine">
+      <button class="tab-btn active" data-track="jr"><span class="emoji">🐱</span> ScratchJr</button>
+      <button class="tab-btn" data-track="scratch"><span class="emoji">🧩</span> Scratch</button>
+      <button class="tab-btn" data-track="python"><span class="emoji">🐍</span> Python</button>
+      <button class="tab-btn" data-track="ai"><span class="emoji">🤖</span> AI Basics</button>
+      <button class="tab-btn" data-track="playground"><span class="emoji">🧪</span> Code Playground</button>
+      <button class="tab-btn" data-track="miniai"><span class="emoji">🚀</span> Mini AI Projects</button>
+    </div>
+
+    <div class="page-card">
+      <div class="rings"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+      <!-- ============ SCRATCHJR TRACK ============ -->
+      <div class="track-panel" data-track-panel="jr">
+        <div class="track-head">
+          <div class="eyebrow">Track 1 · Ages 5–7</div>
+          <h2>ScratchJr Adventures</h2>
+          <p class="sub">Snap picture-blocks together to make a character move, talk, and dance.</p>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-page="notes">📖 Notes</button>
+          <button class="subtab-btn" data-page="examples">💡 Examples</button>
+          <button class="subtab-btn" data-page="practice">🎮 Practice</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- NOTES -->
+          <div class="page-panel" data-page-panel="notes">
+            <div class="note-block">
+              <h3>What is ScratchJr?</h3>
+              <p>ScratchJr is a coding app made for young learners. Instead of typing words, you snap colourful picture-blocks together, like puzzle pieces, to tell a character what to do.</p>
+              <div class="callout">On this page we'll write ScratchJr blocks as simple typed lines (like <code>move 10 steps</code>) so you can practise the same ideas right in your web browser.</div>
+            </div>
+
+            <div class="note-block">
+              <h3>Block colour families</h3>
+              <div class="chips">
+                <span class="chip" style="background:#FFAB19">🚩 Start</span>
+                <span class="chip" style="background:#4C97FF">🏃 Motion</span>
+                <span class="chip" style="background:#9966FF">💬 Looks</span>
+                <span class="chip" style="background:#CF63CF">🔊 Sound</span>
+                <span class="chip" style="background:#E6493F">🔁 Control</span>
+              </div>
+              <p>Every block family has one job. Motion blocks move the character. Looks blocks make it talk or change size. Control blocks repeat things or wait.</p>
+            </div>
+
+            <div class="note-block">
+              <h3>Our typed blocks (copy these exactly)</h3>
+              <table class="ref">
+                <tr><th>Block</th><th>What it does</th></tr>
+                <tr><td><code>move 10 steps</code></td><td>Walks forward 10 steps</td></tr>
+                <tr><td><code>turn right 15 degrees</code></td><td>Turns to the right</td></tr>
+                <tr><td><code>turn left 15 degrees</code></td><td>Turns to the left</td></tr>
+                <tr><td><code>go to x: 0 y: 0</code></td><td>Jumps straight to the middle of the stage</td></tr>
+                <tr><td><code>say Hello! for 2 seconds</code></td><td>Shows a speech bubble</td></tr>
+                <tr><td><code>think Hmm... for 2 seconds</code></td><td>Shows a thought bubble</td></tr>
+                <tr><td><code>wait 1 seconds</code></td><td>Pauses before the next block</td></tr>
+                <tr><td><code>set size to 150 %</code></td><td>Grows or shrinks the character</td></tr>
+                <tr><td><code>change color</code></td><td>Changes the character's colour</td></tr>
+                <tr><td><code>repeat 4</code> ... <code>end</code></td><td>Repeats every block in between</td></tr>
+              </table>
+            </div>
+
+            <div class="note-block">
+              <h3>Big idea: Sequence</h3>
+              <p>Blocks run <strong>top to bottom, one at a time</strong> — just like following a recipe. Change the order, and you change the story!</p>
+              <h3 style="margin-top:16px;">Big idea: Repeat</h3>
+              <p>Instead of writing <code>move 10 steps</code> four times, we can write <code>repeat 4</code>, put one <code>move 10 steps</code> inside, and finish with <code>end</code>.</p>
+            </div>
+          </div>
+
+          <!-- EXAMPLES -->
+          <div class="page-panel hidden" data-page-panel="examples">
+            <div class="example">
+              <div class="example-head">
+                <strong>1 · Say hello</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Makes the cat greet everyone.</div>
+              <pre>say Hi, I'm the ScratchJr cat! for 2 seconds
+change color
+say Let's learn to code! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>2 · Dancing cat</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Grows, shrinks, and spins a little.</div>
+              <pre>set size to 150 %
+turn right 20 degrees
+set size to 80 %
+turn left 20 degrees
+set size to 100 %</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>3 · Walk in a square (using repeat)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">One repeat block replaces eight separate blocks.</div>
+              <pre>repeat 4
+  move 60 steps
+  turn right 90 degrees
+end
+say I made a square! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>4 · Sleepy cat</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Practises think bubbles and waiting.</div>
+              <pre>think Should I take a nap? for 2 seconds
+wait 1 seconds
+set size to 70 %
+think Zzz... for 2 seconds
+set size to 100 %
+say I'm awake! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>5 · Go for a walk</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Mixes motion, waiting, and talking in one story.</div>
+              <pre>say Let's go for a walk! for 2 seconds
+move 40 steps
+wait 1 seconds
+turn right 45 degrees
+move 40 steps
+wait 1 seconds
+say That was fun! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>6 · Twirl and grow</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">A repeat block that spins the cat all the way around.</div>
+              <pre>repeat 8
+  turn right 45 degrees
+  change color
+end
+set size to 160 %
+say Ta-da! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>7 · Bouncing ball path</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Zig-zags across the stage like a bouncing ball.</div>
+              <pre>repeat 4
+  move 50 steps
+  turn right 60 degrees
+  move 50 steps
+  turn left 60 degrees
+end
+say Boing! for 1 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>8 · Meet a friend</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Walks to a spot, greets, then heads home again.</div>
+              <pre>go to x: -80 y: 0
+say Hi friend! for 1 seconds
+move 80 steps
+think That was a nice walk for 2 seconds
+go to x: 0 y: 0</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>9 · Growing flower</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Uses repeat and set size together to look like it's growing.</div>
+              <pre>set size to 50 %
+repeat 5
+  set size to 50 %
+  change color
+  wait 1 seconds
+end
+set size to 150 %
+say I grew up! for 2 seconds</pre>
+            </div>
+          </div>
+
+          <!-- PRACTICE -->
+          <div class="page-panel hidden" data-page-panel="practice">
+            <div class="practice-grid">
+              <div>
+                <div class="palette">
+                  <div class="label">Tap a block to add it</div>
+                  <div class="palette-btns" data-palette="jr"></div>
+                </div>
+                <textarea class="code-editor" data-editor="jr" spellcheck="false" placeholder="Tap blocks above, paste an example, or type your own...">move 10 steps
+turn right 90 degrees
+say Hello! for 2 seconds</textarea>
+                <div class="runbar">
+                  <button class="run-btn go" data-run="jr">▶ Run</button>
+                  <button class="run-btn stop" data-stop="jr">■ Stop</button>
+                  <button class="run-btn reset" data-reset="jr">↺ Reset</button>
+                </div>
+                <div class="hint">One block per line. Use <code>repeat N</code> ... <code>end</code> to repeat blocks.</div>
+              </div>
+              <div>
+                <div class="picker-row">
+                  <div class="picker-group">
+                    <div class="label">Pick a character</div>
+                    <div class="sprite-btns" data-sprite-picker="jr"></div>
+                  </div>
+                  <div class="picker-group">
+                    <div class="label">Pick a background</div>
+                    <div class="bg-btns" data-bg-picker="jr"></div>
+                  </div>
+                </div>
+                <div class="stage"><canvas data-canvas="jr" width="480" height="360"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ SCRATCH TRACK ============ -->
+      <div class="track-panel hidden" data-track-panel="scratch">
+        <div class="track-head">
+          <div class="eyebrow">Track 2 · Ages 8–13</div>
+          <h2>Scratch Coding</h2>
+          <p class="sub">Everything from ScratchJr, plus variables, conditions, and more blocks.</p>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-page="notes">📖 Notes</button>
+          <button class="subtab-btn" data-page="examples">💡 Examples</button>
+          <button class="subtab-btn" data-page="practice">🎮 Practice</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- NOTES -->
+          <div class="page-panel" data-page-panel="notes">
+            <div class="note-block">
+              <h3>What is Scratch?</h3>
+              <p>Scratch is a block-based language for making games, animations, and stories. It's more powerful than ScratchJr — it adds <strong>variables</strong>, <strong>conditions</strong>, and <strong>events</strong>.</p>
+            </div>
+            <div class="note-block">
+              <h3>Block categories</h3>
+              <div class="chips">
+                <span class="chip" style="background:#FFAB19">🚩 Events</span>
+                <span class="chip" style="background:#4C97FF">🏃 Motion</span>
+                <span class="chip" style="background:#9966FF">💬 Looks</span>
+                <span class="chip" style="background:#CF63CF">🔊 Sound</span>
+                <span class="chip" style="background:#FFAB19">🔁 Control</span>
+                <span class="chip" style="background:#4CBFE6">👀 Sensing</span>
+                <span class="chip" style="background:#59C059">➕ Operators</span>
+                <span class="chip" style="background:#FF8C1A">🔢 Variables</span>
+              </div>
+            </div>
+            <div class="note-block">
+              <h3>Our typed blocks</h3>
+              <table class="ref">
+                <tr><th>Block</th><th>What it does</th></tr>
+                <tr><td><code>move 10 steps</code> / <code>turn right 15 degrees</code></td><td>Same as ScratchJr motion</td></tr>
+                <tr><td><code>say Hello for 2 seconds</code></td><td>Speech bubble</td></tr>
+                <tr><td><code>wait 1 seconds</code></td><td>Pause</td></tr>
+                <tr><td><code>repeat 4</code> ... <code>end</code></td><td>Loop a set number of times</td></tr>
+                <tr><td><code>set score to 0</code></td><td>Creates/sets a variable called <code>score</code></td></tr>
+                <tr><td><code>change score by 1</code></td><td>Adds to a variable</td></tr>
+                <tr><td><code>say score</code></td><td>Shows the current value of a variable</td></tr>
+                <tr><td><code>if score &gt; 5</code> ... <code>else</code> ... <code>end</code></td><td>Do different things depending on a condition</td></tr>
+              </table>
+            </div>
+            <div class="note-block">
+              <h3>Big idea: Variables</h3>
+              <p>A variable is a labelled box that stores a number, like a <strong>score</strong> or <strong>lives</strong>. We can set it, change it, and check it later.</p>
+              <h3 style="margin-top:16px;">Big idea: Conditions</h3>
+              <p><code>if</code> lets the program make a decision: <em>"if the score is bigger than 5, say Great job, otherwise say Keep trying."</em> Comparisons we support: <code>&gt;</code>, <code>&lt;</code>, <code>=</code>.</p>
+            </div>
+          </div>
+
+          <!-- EXAMPLES -->
+          <div class="page-panel hidden" data-page-panel="examples">
+            <div class="example">
+              <div class="example-head">
+                <strong>1 · Counting variable</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Creates a score, adds to it inside a loop, then shows it.</div>
+              <pre>set score to 0
+repeat 5
+  change score by 1
+  move 20 steps
+end
+say score for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>2 · If / else decision</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Reacts differently depending on the score.</div>
+              <pre>set score to 8
+if score > 5
+  say Great job! for 2 seconds
+else
+  say Keep trying! for 2 seconds
+end</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>3 · Spinning star (loop inside a loop's cousin)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Uses repeat + a variable together to draw a star path.</div>
+              <pre>set spins to 0
+repeat 5
+  move 100 steps
+  turn right 144 degrees
+  change spins by 1
+end
+say spins for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>4 · Countdown</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Variables can count down too — just change by a negative number.</div>
+              <pre>set count to 5
+repeat 5
+  say count for 1 seconds
+  change count by -1
+end
+say Blast off! for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>5 · Lives left (a mini game idea)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Combines variables and if/else, like a real game would.</div>
+              <pre>set lives to 3
+change lives by -1
+if lives > 0
+  say lives for 2 seconds
+else
+  say Game over! for 2 seconds
+end</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>6 · Draw a triangle</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Every shape is just repeat + move + turn, with different numbers.</div>
+              <pre>repeat 3
+  move 100 steps
+  turn right 120 degrees
+end</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>7 · Health bar (variable + condition)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">A simple game rule: run away if health gets too low.</div>
+              <pre>set health to 10
+change health by -7
+if health < 5
+  say Ouch, run away! for 2 seconds
+else
+  say I'm okay! for 2 seconds
+end
+say health for 2 seconds</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>8 · Number guess feedback</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Shows how a game can react to a guess versus a secret number.</div>
+              <pre>set secret to 7
+set guess to 4
+if guess = secret
+  say You got it! for 2 seconds
+else
+  if guess > secret
+    say Too high! for 2 seconds
+  else
+    say Too low! for 2 seconds
+  end
+end</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>9 · Coin collector loop</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Combines movement and a variable to imitate collecting coins.</div>
+              <pre>set coins to 0
+repeat 6
+  move 30 steps
+  turn right 60 degrees
+  change coins by 1
+  say coins for 1 seconds
+end
+if coins > 4
+  say Coin champion! for 2 seconds
+else
+  say Nice try! for 2 seconds
+end</pre>
+            </div>
+          </div>
+
+          <!-- PRACTICE -->
+          <div class="page-panel hidden" data-page-panel="practice">
+            <div class="practice-grid">
+              <div>
+                <div class="palette">
+                  <div class="label">Tap a block to add it</div>
+                  <div class="palette-btns" data-palette="scratch"></div>
+                </div>
+                <textarea class="code-editor" data-editor="scratch" spellcheck="false" placeholder="Tap blocks above, paste an example, or type your own...">set score to 0
+repeat 4
+  move 40 steps
+  turn right 90 degrees
+  change score by 1
+end
+say score for 2 seconds</textarea>
+                <div class="runbar">
+                  <button class="run-btn go" data-run="scratch">▶ Run</button>
+                  <button class="run-btn stop" data-stop="scratch">■ Stop</button>
+                  <button class="run-btn reset" data-reset="scratch">↺ Reset</button>
+                </div>
+                <div class="varboard" data-varboard="scratch"></div>
+                <div class="hint">Try changing the numbers, or add your own <code>if score &gt; N</code> ... <code>else</code> ... <code>end</code>.</div>
+              </div>
+              <div>
+                <div class="picker-row">
+                  <div class="picker-group">
+                    <div class="label">Pick a character</div>
+                    <div class="sprite-btns" data-sprite-picker="scratch"></div>
+                  </div>
+                  <div class="picker-group">
+                    <div class="label">Pick a background</div>
+                    <div class="bg-btns" data-bg-picker="scratch"></div>
+                  </div>
+                </div>
+                <div class="stage"><canvas data-canvas="scratch" width="480" height="360"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ PYTHON TRACK ============ -->
+      <div class="track-panel hidden" data-track-panel="python">
+        <div class="track-head">
+          <div class="eyebrow">Track 3 · Ages 10+</div>
+          <h2>Python Basics</h2>
+          <p class="sub">Real, typed Python code — running live in your browser.</p>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-page="notes">📖 Notes</button>
+          <button class="subtab-btn" data-page="examples">💡 Examples</button>
+          <button class="subtab-btn" data-page="practice">🎮 Practice</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- NOTES -->
+          <div class="page-panel" data-page-panel="notes">
+            <div class="note-block">
+              <h3>What is Python?</h3>
+              <p>Python is a real programming language used for websites, apps, games, and AI. It's typed as plain text and reads almost like English.</p>
+            </div>
+            <div class="note-block">
+              <h3>Variables &amp; print</h3>
+              <table class="ref">
+                <tr><th>Code</th><th>Meaning</th></tr>
+                <tr><td><code>name = "Asha"</code></td><td>Stores text (a <strong>string</strong>) in a variable</td></tr>
+                <tr><td><code>age = 10</code></td><td>Stores a whole number (an <strong>integer</strong>)</td></tr>
+                <tr><td><code>print(name)</code></td><td>Shows something on the screen</td></tr>
+              </table>
+            </div>
+            <div class="note-block">
+              <h3>Making decisions: if / elif / else</h3>
+              <pre style="background:#F5F0E4;color:#2B2A28;border-radius:10px;padding:12px;font-size:13.5px;">if marks &gt;= 90:
+    print("Grade A")
+elif marks &gt;= 60:
+    print("Grade B")
+else:
+    print("Keep practising")</pre>
+              <div class="callout">Python uses <strong>indentation</strong> (spaces at the start of a line) instead of <code>end</code> to show what's inside a block. Keep it consistent!</div>
+            </div>
+            <div class="note-block">
+              <h3>Repeating: for &amp; while loops</h3>
+              <table class="ref">
+                <tr><th>Code</th><th>Meaning</th></tr>
+                <tr><td><code>for i in range(5):</code></td><td>Repeats the indented lines 5 times (i = 0,1,2,3,4)</td></tr>
+                <tr><td><code>while count &lt; 5:</code></td><td>Repeats while the condition stays true</td></tr>
+              </table>
+            </div>
+            <div class="note-block">
+              <h3>Lists &amp; functions</h3>
+              <table class="ref">
+                <tr><th>Code</th><th>Meaning</th></tr>
+                <tr><td><code>fruits = ["apple","mango","kiwi"]</code></td><td>A list of items</td></tr>
+                <tr><td><code>fruits[0]</code></td><td>The first item (lists start counting at 0)</td></tr>
+                <tr><td><code>def greet(name):</code></td><td>Defines a reusable function</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- EXAMPLES -->
+          <div class="page-panel hidden" data-page-panel="examples">
+            <div class="example">
+              <div class="example-head">
+                <strong>1 · Hello, variables</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Stores and prints information.</div>
+              <pre>name = "Asha"
+age = 10
+print("Hello, " + name + "!")
+print("You are", age, "years old")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>2 · Grade checker (if / elif / else)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Prints a different message depending on marks.</div>
+              <pre>marks = 78
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 60:
+    print("Grade B")
+else:
+    print("Keep practising")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>3 · For loop: multiplication table</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Repeats a calculation 10 times.</div>
+              <pre>number = 5
+
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>4 · Lists and a function</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Loops through a list and calls a function.</div>
+              <pre>def greet(fruit):
+    print("I like eating", fruit + "!")
+
+fruits = ["apple", "mango", "kiwi"]
+
+for fruit in fruits:
+    greet(fruit)</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>5 · While loop: countdown</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Keeps looping while a condition stays true.</div>
+              <pre>count = 5
+
+while count > 0:
+    print("Count:", count)
+    count = count - 1
+
+print("Liftoff!")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>6 · Working with strings</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">f-strings, .upper(), and len() are handy string tools.</div>
+              <pre>name = "Kiran"
+city = "Kalaburagi"
+message = f"{name} lives in {city}"
+
+print(message)
+print(message.upper())
+print("Length:", len(message))</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>7 · Dictionaries</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Stores related information together using labelled keys.</div>
+              <pre>student = {"name": "Meera", "grade": 8, "score": 92}
+
+print(student["name"], "is in grade", student["grade"])
+
+if student["score"] >= 90:
+    print("Distinction!")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>8 · A function that returns a value</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Functions can hand back an answer with return, not just print one.</div>
+              <pre>def area_of_rectangle(length, width):
+    return length * width
+
+room = area_of_rectangle(12, 10)
+print("Room area:", room, "sq ft")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>9 · Simple calculator (building a mini app)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">A function-per-operation pattern is the backbone of real apps.</div>
+              <pre>def add(a, b): return a + b
+def subtract(a, b): return a - b
+def multiply(a, b): return a * b
+def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    return a / b
+
+x, y = 12, 4
+print("Add:", add(x, y))
+print("Subtract:", subtract(x, y))
+print("Multiply:", multiply(x, y))
+print("Divide:", divide(x, y))</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>10 · To-do list app (lists in action)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">append(), remove(), and looping are exactly how real to-do apps track tasks.</div>
+              <pre>tasks = []
+
+tasks.append("Finish homework")
+tasks.append("Water the plants")
+tasks.append("Read 10 pages")
+
+tasks.remove("Water the plants")
+
+print("My to-do list:")
+for i, task in enumerate(tasks, start=1):
+    print(str(i) + ".", task)</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>11 · A class (building blocks of bigger apps)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Classes bundle data and behaviour together, like a blueprint for a Student.</div>
+              <pre>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def result(self):
+        if self.marks >= 40:
+            return self.name + " passed with " + str(self.marks)
+        return self.name + " needs to retry"
+
+s1 = Student("Ayaan", 76)
+s2 = Student("Zara", 33)
+
+print(s1.result())
+print(s2.result())</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>12 · Input validation (try / except)</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Real apps must handle bad input gracefully instead of crashing.</div>
+              <pre>values = ["10", "5", "oops", "3"]
+total = 0
+
+for v in values:
+    try:
+        total += int(v)
+    except ValueError:
+        print("Skipping bad value:", v)
+
+print("Total of valid numbers:", total)</pre>
+            </div>
+          </div>
+
+          <!-- PRACTICE -->
+          <div class="page-panel hidden" data-page-panel="practice">
+            <div class="callout">📋 This box is a real Python 3 playground — paste <strong>any</strong> Python program here (yours, your teacher's, or one from a book) and press Run. Nothing you write here is saved or sent anywhere; it all runs right inside this page.</div>
+            <textarea class="code-editor" data-editor="python" spellcheck="false" style="min-height:220px;">name = "Asha"
+age = 10
+print("Hello, " + name + "!")
+
+for i in range(1, 6):
+    print("Count:", i)</textarea>
+            <div class="runbar">
+              <button class="run-btn go" data-run="python">▶ Run</button>
+              <button class="run-btn explain" data-explain="python">🧠 Explain this code</button>
+              <button class="run-btn reset" data-reset="python">↺ Reset</button>
+            </div>
+            <div class="hint" style="margin-bottom:10px;">Uses Python 3 syntax. Indent with 4 spaces inside <code>if</code>, <code>for</code>, <code>while</code>, and <code>def</code> blocks.</div>
+            <div class="label" style="font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:6px 0;">Output</div>
+            <div class="console" data-console="python">Click "Run" to see your output here…</div>
+            <div class="explain-box" data-explainbox="python"><h4>🧠 Line-by-line walkthrough</h4><ol></ol></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ AI BASICS TRACK ============ -->
+      <div class="track-panel hidden" data-track-panel="ai">
+        <div class="track-head">
+          <div class="eyebrow">Track 4 · Ages 12+</div>
+          <h2>AI Basics</h2>
+          <p class="sub">How computers learn to spot patterns — written and run in Python.</p>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-page="notes">📖 Notes</button>
+          <button class="subtab-btn" data-page="examples">💡 Examples</button>
+          <button class="subtab-btn" data-page="practice">🎮 Practice</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- NOTES -->
+          <div class="page-panel" data-page-panel="notes">
+            <div class="note-block">
+              <h3>What is Artificial Intelligence?</h3>
+              <p>AI is when a computer program makes decisions that normally need human thinking — like recognising a face, sorting spam email, or recommending a video. Most AI today is built with <strong>Machine Learning (ML)</strong>: instead of writing every rule by hand, we show the computer lots of examples and let it find the pattern.</p>
+              <div class="callout">Real AI systems (like face detection cameras or spam filters) are trained on thousands of examples using libraries such as TensorFlow or scikit-learn. On this page we build tiny, simplified versions in plain Python so you can see the <em>ideas</em> behind them and run real code.</div>
+            </div>
+
+            <div class="note-block">
+              <h3>Two big ideas: Rules vs. Learning</h3>
+              <table class="ref">
+                <tr><th>Approach</th><th>How it works</th></tr>
+                <tr><td><strong>Rule-based AI</strong></td><td>A human writes exact "if this, then that" rules — fast to build, but brittle.</td></tr>
+                <tr><td><strong>Machine Learning</strong></td><td>The program studies labelled examples (called <strong>training data</strong>) and learns its own rules, called a <strong>model</strong>.</td></tr>
+              </table>
+            </div>
+
+            <div class="note-block">
+              <h3>Key vocabulary</h3>
+              <table class="ref">
+                <tr><th>Word</th><th>Meaning</th></tr>
+                <tr><td><code>dataset</code></td><td>A collection of examples used to teach or test a model</td></tr>
+                <tr><td><code>feature</code></td><td>A measurable clue used to make a decision (e.g. "contains the word FREE")</td></tr>
+                <tr><td><code>label</code></td><td>The correct answer for an example (e.g. "spam" or "not spam")</td></tr>
+                <tr><td><code>training</code></td><td>Showing the model examples so it can learn the pattern</td></tr>
+                <tr><td><code>prediction</code></td><td>The model's guess about new, unseen data</td></tr>
+                <tr><td><code>accuracy</code></td><td>The percentage of predictions the model got right</td></tr>
+              </table>
+            </div>
+
+            <div class="note-block">
+              <h3>Two classic beginner projects</h3>
+              <p><strong>Spam detection:</strong> look at clues in a message (certain words, too many exclamation marks, all-capitals) and decide spam or not spam.</p>
+              <p><strong>Face detection:</strong> look at patterns of light and dark regions in an image (eyes are darker than cheeks, for example) to guess "this rectangle probably contains a face."</p>
+              <p>Both projects follow the same recipe: <strong>collect data → pick features → compare against a threshold or trained model → make a decision.</strong></p>
+            </div>
+          </div>
+
+          <!-- EXAMPLES -->
+          <div class="page-panel hidden" data-page-panel="examples">
+            <div class="example">
+              <div class="example-head">
+                <strong>1 · Rule-based spam detector</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Checks messages against a list of "spammy" clue words — the simplest kind of AI.</div>
+              <pre>messages = [
+    "Win a FREE prize now!!!",
+    "Hi, are we still on for lunch?",
+    "Claim your free money today",
+    "Meeting moved to 3pm"
+]
+
+spam_words = ["free", "win", "prize", "claim", "money"]
+
+def is_spam(text):
+    lower = text.lower()
+    hits = 0
+    for word in spam_words:
+        if word in lower:
+            hits += 1
+    return hits >= 1
+
+for m in messages:
+    label = "SPAM" if is_spam(m) else "not spam"
+    print(label, "->", m)</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>2 · Spam score with a threshold</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Real filters add up several clues into a score before deciding — this is closer to how ML models work.</div>
+              <pre>def spam_score(text):
+    score = 0
+    lower = text.lower()
+    clue_words = ["free", "win", "prize", "urgent", "click"]
+    for word in clue_words:
+        if word in lower:
+            score += 2
+    if text.isupper():
+        score += 3
+    if text.count("!") >= 2:
+        score += 2
+    return score
+
+test_msg = "URGENT!! Click to WIN a free prize!!"
+score = spam_score(test_msg)
+print("Spam score:", score)
+
+if score >= 5:
+    print("Decision: SPAM")
+else:
+    print("Decision: not spam")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>3 · Mini face-detection simulator</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Real face detectors scan a grid of brightness values looking for eye/cheek patterns — here we imitate that with a tiny numeric grid.</div>
+              <pre># 0 = dark pixel, 9 = bright pixel (a made-up mini "photo")
+photo = [
+    [8, 8, 8, 8, 8, 8],
+    [8, 2, 8, 8, 2, 8],   # two dark spots = eyes
+    [8, 8, 8, 8, 8, 8],
+    [8, 8, 2, 2, 8, 8],   # dark curve = mouth
+    [8, 8, 8, 8, 8, 8],
+]
+
+def looks_like_face(grid):
+    eye_row = grid[1]
+    dark_spots = 0
+    for pixel in eye_row:
+        if pixel <= 3:
+            dark_spots += 1
+    return dark_spots >= 2
+
+if looks_like_face(photo):
+    print("Face detected! (found two dark 'eye' spots)")
+else:
+    print("No face pattern found.")</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>4 · Nearest-neighbour classifier</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">A real ML technique: compare a new example to labelled training examples and copy the closest match's label.</div>
+              <pre># training data: [height_cm, weight_kg] -> label
+training = [
+    ([150, 45], "child"),
+    ([160, 55], "teen"),
+    ([175, 70], "adult"),
+    ([140, 35], "child"),
+    ([178, 75], "adult"),
+]
+
+def distance(a, b):
+    return ((a[0]-b[0])**2 + (a[1]-b[1])**2) ** 0.5
+
+def classify(point):
+    best_label = None
+    best_dist = None
+    for features, label in training:
+        d = distance(point, features)
+        if best_dist is None or d < best_dist:
+            best_dist = d
+            best_label = label
+    return best_label
+
+new_person = [172, 68]
+print("Predicted group:", classify(new_person))</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>5 · Simple movie recommender</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">Recommendation engines match a user's favourite genres to a catalogue — this is a tiny version of that idea.</div>
+              <pre>catalog = [
+    {"title": "Space Explorers", "genre": "sci-fi"},
+    {"title": "Funny Farm", "genre": "comedy"},
+    {"title": "Galaxy Quest Jr", "genre": "sci-fi"},
+    {"title": "Mystery Manor", "genre": "mystery"},
+]
+
+favourite_genre = "sci-fi"
+
+recommendations = []
+for movie in catalog:
+    if movie["genre"] == favourite_genre:
+        recommendations.append(movie["title"])
+
+print("Because you like", favourite_genre + ", you might enjoy:")
+for title in recommendations:
+    print("-", title)</pre>
+            </div>
+
+            <div class="example">
+              <div class="example-head">
+                <strong>6 · Checking model accuracy</strong>
+                <div class="btns">
+                  <button class="pill-btn ghost copy-btn">📋 Copy</button>
+                  <button class="pill-btn solid try-btn">▶ Try it</button>
+                </div>
+              </div>
+              <div class="what">After training, we always test how many predictions were correct — that's the model's accuracy.</div>
+              <pre>true_labels =      ["spam", "not spam", "spam", "not spam", "spam"]
+predicted_labels = ["spam", "not spam", "not spam", "not spam", "spam"]
+
+correct = 0
+for t, p in zip(true_labels, predicted_labels):
+    if t == p:
+        correct += 1
+
+accuracy = correct / len(true_labels) * 100
+print("Correct predictions:", correct, "out of", len(true_labels))
+print("Accuracy:", accuracy, "%")</pre>
+            </div>
+          </div>
+
+          <!-- PRACTICE -->
+          <div class="page-panel hidden" data-page-panel="practice">
+            <textarea class="code-editor" data-editor="ai" spellcheck="false" style="min-height:220px;">messages = [
+    "Win a FREE prize now!!!",
+    "Hi, are we still on for lunch?",
+    "Claim your free money today"
+]
+
+spam_words = ["free", "win", "prize", "claim", "money"]
+
+def is_spam(text):
+    lower = text.lower()
+    for word in spam_words:
+        if word in lower:
+            return True
+    return False
+
+for m in messages:
+    label = "SPAM" if is_spam(m) else "not spam"
+    print(label, "->", m)</textarea>
+            <div class="runbar">
+              <button class="run-btn go" data-run="ai">▶ Run</button>
+              <button class="run-btn explain" data-explain="ai">🧠 Explain this code</button>
+              <button class="run-btn reset" data-reset="ai">↺ Reset</button>
+            </div>
+            <div class="hint" style="margin-bottom:10px;">Try editing <code>spam_words</code>, the message list, or the face-detection grid from the examples above. Same Python engine as the Python track.</div>
+            <div class="label" style="font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:6px 0;">Output</div>
+            <div class="console" data-console="ai">Click "Run" to see your output here…</div>
+            <div class="explain-box" data-explainbox="ai"><h4>🧠 Line-by-line walkthrough</h4><ol></ol></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============ CODE PLAYGROUND TRACK ============ -->
+      <div class="track-panel hidden" data-track-panel="playground">
+        <div class="track-head">
+          <div class="eyebrow">Open Playground · Any Python program</div>
+          <h2>Code Playground</h2>
+          <p class="sub">A blank Python 3 workspace. Paste code from anywhere — your notebook, a friend, a website, an exam paper — and run it right here.</p>
+        </div>
+        <div class="panel-body">
+          <div class="callout">✏️ <strong>How to use this page:</strong> (1) Paste or type any Python code into the box below. (2) Press <strong>▶ Run</strong> to see the output. (3) Press <strong>🧠 Explain this code</strong> to get a plain-English, line-by-line walkthrough. (4) Change one line, run again, and watch how the result changes — that's the fastest way to really learn what each line does!</div>
+
+          <textarea class="code-editor" data-editor="playground" spellcheck="false" style="min-height:260px;">def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+
+for number in range(2, 30):
+    if is_prime(number):
+        print(number, "is a prime number")</textarea>
+          <div class="runbar">
+            <button class="run-btn go" data-run="playground">▶ Run</button>
+            <button class="run-btn explain" data-explain="playground">🧠 Explain this code</button>
+            <button class="run-btn reset" data-reset="playground">↺ Reset</button>
+          </div>
+          <div class="hint" style="margin-bottom:10px;">This uses the same Python 3 engine as the Python and AI Basics tracks (no internet needed after the page first loads). Most beginner-level code works — <code>math</code>, <code>random</code>, <code>time</code>, strings, lists, dictionaries, functions, loops, and classes are all supported. Libraries that need a computer's file system or the internet (like <code>pandas</code> or <code>requests</code>) won't work in a browser playground like this.</div>
+          <div class="label" style="font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:6px 0;">Output</div>
+          <div class="console" data-console="playground">Click "Run" to see your output here…</div>
+          <div class="explain-box" data-explainbox="playground"><h4>🧠 Line-by-line walkthrough</h4><ol></ol></div>
+        </div>
+      </div>
+
+      <!-- ============ MINI AI PROJECTS TRACK ============ -->
+      <div class="track-panel hidden" data-track-panel="miniai">
+        <div class="track-head">
+          <div class="eyebrow">20 Mini Projects · Ages 13+</div>
+          <h2>Mini AI Projects</h2>
+          <p class="sub">Twenty tiny "AI-style" programs you can run, break, fix, and remix. Every project is real, working Python — change one line and watch your project change.</p>
+        </div>
+        <div class="panel-body" id="miniai-body">
+          <div class="callout">💡 <strong>How these work:</strong> each project below is a complete program with its own Run button and its own output box. Try running it first exactly as written. Then look for the <span style="color:var(--mp-dark);font-weight:800;">🔧 Try this</span> tip under the code — change that one thing, press Run again, and see how the result is different. That's exactly how real AI engineers experiment!</div>
+          <div id="miniai-projects"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="tip">Built for classroom use — works fully offline for ScratchJr &amp; Scratch. Python, AI Basics, Playground, and Mini AI Projects need an internet connection once, to load the Python engine. &nbsp;|&nbsp; Syeda Fatima · GenNext EdTech Skill Academy · @GennextEdTech</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/gh/Tezumie/Skulpt-CDN@latest/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Tezumie/Skulpt-CDN@latest/skulpt-stdlib.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ============ TRACK / SUBTAB NAVIGATION ============ */
+  var trackBtns = document.querySelectorAll('.tab-btn');
+  trackBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var track = btn.getAttribute('data-track');
+      trackBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.track-panel').forEach(function(p){
+        p.classList.toggle('hidden', p.getAttribute('data-track-panel') !== track);
+      });
+    });
+  });
+
+  document.querySelectorAll('.track-panel').forEach(function(panel){
+    var subBtns = panel.querySelectorAll('.subtab-btn');
+    subBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var page = btn.getAttribute('data-page');
+        subBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+        panel.querySelectorAll('.page-panel').forEach(function(p){
+          p.classList.toggle('hidden', p.getAttribute('data-page-panel') !== page);
+        });
+      });
+    });
+  });
+
+  function switchToPractice(panel){
+    var practiceBtn = panel.querySelector('.subtab-btn[data-page="practice"]');
+    if(practiceBtn) practiceBtn.click();
+  }
+
+  /* ============ COPY / TRY BUTTONS ON EXAMPLES ============ */
+  document.querySelectorAll('.example').forEach(function(ex){
+    var codeText = ex.querySelector('pre').textContent;
+    var panel = ex.closest('.track-panel');
+    var trackName = panel.getAttribute('data-track-panel');
+
+    var copyBtn = ex.querySelector('.copy-btn');
+    copyBtn.addEventListener('click', function(){
+      copyText(codeText).then(function(){
+        var old = copyBtn.textContent;
+        copyBtn.textContent = '✓ Copied!';
+        setTimeout(function(){ copyBtn.textContent = old; }, 1400);
+      });
+    });
+
+    var tryBtn = ex.querySelector('.try-btn');
+    tryBtn.addEventListener('click', function(){
+      var editor = panel.querySelector('textarea[data-editor="'+trackName+'"]');
+      if(editor){ editor.value = codeText; }
+      switchToPractice(panel);
+    });
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ============ BLOCK PALETTES ============ */
+  var jrPalette = [
+    ['motion','move 10 steps'],
+    ['motion','turn right 15 degrees'],
+    ['motion','turn left 15 degrees'],
+    ['motion','go to x: 0 y: 0'],
+    ['looks','say Hello! for 2 seconds'],
+    ['looks','think Hmm... for 2 seconds'],
+    ['looks','set size to 150 %'],
+    ['looks','change color'],
+    ['control','wait 1 seconds'],
+    ['control', ['repeat 4','  move 10 steps','end'].join(String.fromCharCode(10))]
+  ];
+  var scratchPalette = jrPalette.concat([
+    ['variable','set score to 0'],
+    ['variable','change score by 1'],
+    ['variable','say score for 2 seconds'],
+    ['control', ['if score > 5','  say Great job! for 2 seconds','else','  say Keep trying! for 2 seconds','end'].join(String.fromCharCode(10))]
+  ]);
+
+  function buildPalette(container, list, track){
+    var NL = String.fromCharCode(10);
+    list.forEach(function(pair){
+      var cls = pair[0], code = pair[1];
+      var firstLine = code.split(NL)[0];
+      var btn = document.createElement('button');
+      btn.className = 'block-btn ' + cls;
+      btn.textContent = firstLine.length > 26 ? firstLine.slice(0,24)+'…' : firstLine;
+      btn.title = code;
+      btn.addEventListener('click', function(){
+        var editor = document.querySelector('textarea[data-editor="'+track+'"]');
+        if(editor.value.trim().length === 0){
+          editor.value = code;
+        } else {
+          editor.value = editor.value.replace(/\s+$/,'') + NL + code;
+        }
+        editor.focus();
+      });
+      container.appendChild(btn);
+    });
+  }
+  buildPalette(document.querySelector('.palette-btns[data-palette="jr"]'), jrPalette, 'jr');
+  buildPalette(document.querySelector('.palette-btns[data-palette="scratch"]'), scratchPalette, 'scratch');
+
+  /* ============ MINI BLOCK-LANGUAGE ENGINE (ScratchJr & Scratch) ============ */
+
+  function makeEngine(canvas, varboardEl){
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var state, running, vars;
+    var currentSprite = '🐱', currentBg = 'grid';
+
+    function resetState(){
+      state = { x:0, y:0, angle:0, size:100, hue:0, speech:null };
+      vars = {};
+      draw();
+      updateVarboard();
+    }
+    resetState();
+
+    function setSprite(emoji){ currentSprite = emoji; draw(); }
+    function setBackground(bg){ currentBg = bg; draw(); }
+
+    function drawBackground(){
+      if(currentBg === 'plain'){
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0,0,W,H);
+      } else if(currentBg === 'sky'){
+        var g = ctx.createLinearGradient(0,0,0,H);
+        g.addColorStop(0,'#8FD3FF'); g.addColorStop(1,'#EAF8FF');
+        ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+      } else if(currentBg === 'park'){
+        var g2 = ctx.createLinearGradient(0,0,0,H);
+        g2.addColorStop(0,'#BEE8CB'); g2.addColorStop(1,'#5FAE6E');
+        ctx.fillStyle = g2; ctx.fillRect(0,0,W,H);
+      } else if(currentBg === 'space'){
+        var g3 = ctx.createLinearGradient(0,0,0,H);
+        g3.addColorStop(0,'#1B1533'); g3.addColorStop(1,'#3B2A66');
+        ctx.fillStyle = g3; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle = '#FFFFFF';
+        for(var s=0;s<24;s++){
+          var sxr = (s*97 % W), syr = (s*53 % H);
+          ctx.fillRect(sxr, syr, 2, 2);
+        }
+      } else if(currentBg === 'beach'){
+        var g4 = ctx.createLinearGradient(0,0,0,H);
+        g4.addColorStop(0,'#BFE8F5'); g4.addColorStop(0.55,'#BFE8F5'); g4.addColorStop(0.56,'#F3DBA0'); g4.addColorStop(1,'#F3DBA0');
+        ctx.fillStyle = g4; ctx.fillRect(0,0,W,H);
+      } else {
+        // grid (default) — plain white, grid lines come from the .stage CSS background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0,0,W,H);
+      }
+    }
+
+    function updateVarboard(){
+      if(!varboardEl) return;
+      var keys = Object.keys(vars);
+      varboardEl.innerHTML = '';
+      if(keys.length === 0){
+        varboardEl.innerHTML = '<span class="var-chip" style="opacity:.5">no variables yet</span>';
+        return;
+      }
+      keys.forEach(function(k){
+        var chip = document.createElement('span');
+        chip.className = 'var-chip';
+        chip.textContent = k + ' = ' + vars[k];
+        varboardEl.appendChild(chip);
+      });
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      drawBackground();
+      // stage bounds guide
+      ctx.save();
+      ctx.translate(W/2, H/2);
+      ctx.rotate(state.angle * Math.PI/180);
+      var scale = state.size/100;
+      ctx.filter = 'hue-rotate(' + state.hue + 'deg)';
+      ctx.font = (54*scale) + 'px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(currentSprite, 0, 0);
+      ctx.restore();
+
+      if(state.speech){
+        var sx = W/2 + state.x, sy = H/2 + state.y - 46*scale;
+        var text = state.speech.text;
+        ctx.font = '13px Nunito, sans-serif';
+        var padX = 12, padY = 8;
+        var tw = ctx.measureText(text).width;
+        var bw = tw + padX*2, bh = 26;
+        var bx = Math.min(Math.max(sx - bw/2, 4), W-bw-4);
+        var by = Math.max(sy - bh, 4);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#2B2A28';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, bx, by, bw, bh, 10);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2B2A28';
+        ctx.textAlign = 'center'; ctx.textBaseline='middle';
+        ctx.fillText(text, bx+bw/2, by+bh/2);
+      }
+    }
+    function roundRect(ctx,x,y,w,h,r){
+      ctx.beginPath();
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r);
+      ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r);
+      ctx.arcTo(x,y,x+w,y,r);
+      ctx.closePath();
+    }
+
+    function sleep(ms){
+      return new Promise(function(resolve){ setTimeout(resolve, ms); });
+    }
+
+    function clampStage(){
+      var half = W/2 - 20, halfH = H/2 - 20;
+      state.x = Math.max(-half, Math.min(half, state.x));
+      state.y = Math.max(-halfH, Math.min(halfH, state.y));
+    }
+
+    function findBlockEnd(lines, start){
+      var depth = 0;
+      for(var i=start;i<lines.length;i++){
+        var l = lines[i].trim().toLowerCase();
+        if(l.indexOf('repeat')===0 || l.indexOf('if')===0) depth++;
+        else if(l === 'end'){
+          if(depth===0) return i;
+          depth--;
+        }
+      }
+      return lines.length;
+    }
+    function findElse(lines, start, end){
+      var depth = 0;
+      for(var i=start;i<end;i++){
+        var l = lines[i].trim().toLowerCase();
+        if(l.indexOf('repeat')===0 || l.indexOf('if')===0) depth++;
+        else if(l === 'end') depth--;
+        else if(l === 'else' && depth===0) return i;
+      }
+      return -1;
+    }
+
+    function evalCondition(line){
+      var m = line.match(/^if\s+(\w+)\s*(>|<|=)\s*(-?\d+(\.\d+)?)/i);
+      if(!m) return false;
+      var v = vars[m[1]] !== undefined ? vars[m[1]] : 0;
+      var op = m[2];
+      var n = parseFloat(m[3]);
+      if(op === '>') return v > n;
+      if(op === '<') return v < n;
+      return v === n;
+    }
+
+    async function execCommand(line){
+      var l = line.trim();
+      var lower = l.toLowerCase();
+      var m;
+
+      if((m = l.match(/^move\s+(-?\d+(\.\d+)?)\s+steps?$/i))){
+        var steps = parseFloat(m[1]);
+        var rad = state.angle * Math.PI/180;
+        state.x += steps * Math.sin(rad);
+        state.y -= steps * Math.cos(rad);
+        clampStage();
+        draw(); await sleep(320);
+      } else if((m = l.match(/^turn\s+right\s+(-?\d+(\.\d+)?)\s+degrees?$/i))){
+        state.angle += parseFloat(m[1]);
+        draw(); await sleep(260);
+      } else if((m = l.match(/^turn\s+left\s+(-?\d+(\.\d+)?)\s+degrees?$/i))){
+        state.angle -= parseFloat(m[1]);
+        draw(); await sleep(260);
+      } else if((m = l.match(/^go\s+to\s+x:\s*(-?\d+(\.\d+)?)\s+y:\s*(-?\d+(\.\d+)?)$/i))){
+        state.x = parseFloat(m[1]); state.y = -parseFloat(m[3]);
+        clampStage();
+        draw(); await sleep(260);
+      } else if((m = l.match(/^say\s+(.+?)\s+for\s+(\d+(\.\d+)?)\s+seconds?$/i))){
+        var sayText = vars.hasOwnProperty(m[1]) ? String(vars[m[1]]) : m[1];
+        state.speech = {text: sayText};
+        draw();
+        await sleep(Math.min(parseFloat(m[2]),4)*1000);
+        state.speech = null; draw();
+      } else if((m = l.match(/^think\s+(.+?)\s+for\s+(\d+(\.\d+)?)\s+seconds?$/i))){
+        var thinkText = vars.hasOwnProperty(m[1]) ? String(vars[m[1]]) : m[1];
+        state.speech = {text: '💭 ' + thinkText};
+        draw();
+        await sleep(Math.min(parseFloat(m[2]),4)*1000);
+        state.speech = null; draw();
+      } else if((m = l.match(/^wait\s+(\d+(\.\d+)?)\s+seconds?$/i))){
+        await sleep(Math.min(parseFloat(m[1]),4)*1000);
+      } else if((m = l.match(/^set\s+size\s+to\s+(\d+(\.\d+)?)\s*%$/i))){
+        state.size = parseFloat(m[1]);
+        draw(); await sleep(200);
+      } else if(lower === 'change color'){
+        state.hue = (state.hue + 45) % 360;
+        draw(); await sleep(240);
+      } else if((m = l.match(/^set\s+(\w+)\s+to\s+(-?\d+(\.\d+)?)$/i))){
+        vars[m[1]] = parseFloat(m[2]);
+        updateVarboard();
+      } else if((m = l.match(/^change\s+(\w+)\s+by\s+(-?\d+(\.\d+)?)$/i))){
+        vars[m[1]] = (vars[m[1]] || 0) + parseFloat(m[2]);
+        updateVarboard();
+      } else if((m = l.match(/^say\s+(\w+)$/i)) && vars.hasOwnProperty(m[1])){
+        state.speech = {text: String(vars[m[1]])};
+        draw(); await sleep(1200); state.speech=null; draw();
+      } else if(l === '' ){
+        // blank line, ignore
+      } else {
+        // unrecognised line: ignore quietly so a stray blank/typo doesn't crash the run
+      }
+    }
+
+    async function execBlock(lines, start, end){
+      var i = start;
+      while(i < end){
+        if(!running) return;
+        var raw = lines[i];
+        var line = raw.trim();
+        if(line === ''){ i++; continue; }
+        var lower = line.toLowerCase();
+        if(lower.indexOf('repeat') === 0){
+          var nm = line.match(/repeat\s+(\d+)/i);
+          var n = nm ? parseInt(nm[1],10) : 0;
+          var bodyStart = i+1;
+          var bodyEnd = findBlockEnd(lines, bodyStart);
+          for(var r=0;r<n && running;r++){
+            await execBlock(lines, bodyStart, bodyEnd);
+          }
+          i = bodyEnd+1;
+        } else if(lower.indexOf('if') === 0){
+          var bStart = i+1;
+          var bEnd = findBlockEnd(lines, bStart);
+          var elseIdx = findElse(lines, bStart, bEnd);
+          var cond = evalCondition(line);
+          if(cond){
+            await execBlock(lines, bStart, elseIdx===-1?bEnd:elseIdx);
+          } else if(elseIdx !== -1){
+            await execBlock(lines, elseIdx+1, bEnd);
+          }
+          i = bEnd+1;
+        } else if(lower === 'else' || lower === 'end'){
+          i++;
+        } else {
+          await execCommand(line);
+          i++;
+        }
+      }
+    }
+
+    async function run(codeText){
+      running = true;
+      resetState();
+      var lines = codeText.split('\n');
+      try{
+        await execBlock(lines, 0, lines.length);
+      } catch(e){ /* fail silently and safely for young learners */ }
+      running = false;
+    }
+    function stop(){ running = false; }
+
+    return { run: run, stop: stop, reset: resetState, setSprite: setSprite, setBackground: setBackground };
+  }
+
+  var jrEngine = makeEngine(document.querySelector('canvas[data-canvas="jr"]'), null);
+  var scratchEngine = makeEngine(document.querySelector('canvas[data-canvas="scratch"]'), document.querySelector('[data-varboard="scratch"]'));
+
+  /* ============ SPRITE & BACKGROUND PICKERS ============ */
+  var spriteOptions = ['🐱','🐶','🐰','🦊','🐼','🐸','🦁','🐧','🦄','🐢','🐨','🐵'];
+  var bgOptions = [
+    ['grid','▦'], ['plain','▢'], ['sky','☁️'], ['park','🌳'], ['space','🌌'], ['beach','🏖️']
+  ];
+
+  function buildSpritePicker(container, engine){
+    if(!container) return;
+    spriteOptions.forEach(function(emoji, idx){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sprite-btn' + (idx===0 ? ' active' : '');
+      btn.textContent = emoji;
+      btn.title = 'Use this character';
+      btn.addEventListener('click', function(){
+        container.querySelectorAll('.sprite-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        engine.setSprite(emoji);
+      });
+      container.appendChild(btn);
+    });
+  }
+  function buildBgPicker(container, engine){
+    if(!container) return;
+    bgOptions.forEach(function(pair, idx){
+      var key = pair[0], icon = pair[1];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bg-btn' + (idx===0 ? ' active' : '');
+      btn.setAttribute('data-bg', key);
+      btn.title = key.charAt(0).toUpperCase() + key.slice(1) + ' background';
+      btn.textContent = icon;
+      btn.addEventListener('click', function(){
+        container.querySelectorAll('.bg-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        engine.setBackground(key);
+      });
+      container.appendChild(btn);
+    });
+  }
+  buildSpritePicker(document.querySelector('[data-sprite-picker="jr"]'), jrEngine);
+  buildBgPicker(document.querySelector('[data-bg-picker="jr"]'), jrEngine);
+  buildSpritePicker(document.querySelector('[data-sprite-picker="scratch"]'), scratchEngine);
+  buildBgPicker(document.querySelector('[data-bg-picker="scratch"]'), scratchEngine);
+
+  document.querySelector('[data-run="jr"]').addEventListener('click', function(){
+    jrEngine.run(document.querySelector('textarea[data-editor="jr"]').value);
+  });
+  document.querySelector('[data-stop="jr"]').addEventListener('click', jrEngine.stop);
+  document.querySelector('[data-reset="jr"]').addEventListener('click', function(){
+    jrEngine.stop(); jrEngine.reset();
+  });
+
+  document.querySelector('[data-run="scratch"]').addEventListener('click', function(){
+    scratchEngine.run(document.querySelector('textarea[data-editor="scratch"]').value);
+  });
+  document.querySelector('[data-stop="scratch"]').addEventListener('click', scratchEngine.stop);
+  document.querySelector('[data-reset="scratch"]').addEventListener('click', function(){
+    scratchEngine.stop(); scratchEngine.reset();
+  });
+
+  /* ============ PYTHON (Skulpt) — shared by Python track & AI Basics track ============ */
+  function pyBuiltinRead(x){
+    if(typeof Sk === 'undefined' || Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined){
+      throw "File not found: '" + x + "'";
+    }
+    return Sk.builtinFiles["files"][x];
+  }
+
+  function setupPythonRunner(trackName){
+    var pyConsole = document.querySelector('[data-console="'+trackName+'"]');
+    var pyEditor = document.querySelector('textarea[data-editor="'+trackName+'"]');
+    if(!pyConsole || !pyEditor) return;
+    var pyDefaultCode = pyEditor.value;
+
+    function pyOutf(text){
+      var span = document.createElement('span');
+      span.textContent = text;
+      pyConsole.appendChild(span);
+      pyConsole.scrollTop = pyConsole.scrollHeight;
+    }
+
+    function runPython(){
+      pyConsole.textContent = '';
+      if(typeof Sk === 'undefined'){
+        pyConsole.innerHTML = '<span class="err">The Python engine has not loaded yet — check your internet connection and try again in a moment.</span>';
+        return;
+      }
+      Sk.pre = 'output';
+      Sk.configure({ output: pyOutf, read: pyBuiltinRead, __future__: Sk.python3 });
+      var code = pyEditor.value;
+      var promise = Sk.misceval.asyncToPromise(function(){
+        return Sk.importMainWithBody('<stdin>', false, code, true);
+      });
+      promise.then(function(){
+        if(pyConsole.textContent.trim() === ''){
+          pyConsole.innerHTML = '<span class="ok-note">Ran with no output. Try adding a print() statement!</span>';
+        }
+      }, function(err){
+        var msg = err.toString();
+        var e = document.createElement('div');
+        e.className = 'err';
+        e.textContent = msg;
+        pyConsole.appendChild(e);
+      });
+    }
+
+    var runBtn = document.querySelector('[data-run="'+trackName+'"]');
+    var resetBtn = document.querySelector('[data-reset="'+trackName+'"]');
+    var explainBtn = document.querySelector('[data-explain="'+trackName+'"]');
+    var explainBox = document.querySelector('[data-explainbox="'+trackName+'"]');
+    if(runBtn) runBtn.addEventListener('click', runPython);
+    if(resetBtn) resetBtn.addEventListener('click', function(){
+      pyEditor.value = pyDefaultCode;
+      pyConsole.textContent = 'Click "Run" to see your output here…';
+      if(explainBox) explainBox.classList.remove('show');
+    });
+    if(explainBtn && explainBox){
+      explainBtn.addEventListener('click', function(){
+        var lines = explainCode(pyEditor.value);
+        var ol = explainBox.querySelector('ol');
+        ol.innerHTML = '';
+        if(lines.length === 0){
+          var li0 = document.createElement('li');
+          li0.textContent = 'Write some code above, then press Explain!';
+          ol.appendChild(li0);
+        } else {
+          lines.forEach(function(item){
+            var li = document.createElement('li');
+            var codeEl = document.createElement('code');
+            codeEl.textContent = item.code;
+            li.appendChild(codeEl);
+            li.appendChild(document.createTextNode(' — ' + item.text));
+            ol.appendChild(li);
+          });
+        }
+        explainBox.classList.add('show');
+      });
+    }
+  }
+
+  /* ============ HEURISTIC "EXPLAIN MY CODE" ENGINE ============ */
+  /* A simple, rule-based, line-by-line reader — not real AI, just pattern
+     matching — so it can explain ANY pasted Python code in plain English. */
+  function explainCode(code){
+    var rawLines = code.split('\n');
+    var results = [];
+    for(var idx=0; idx<rawLines.length; idx++){
+      var raw = rawLines[idx];
+      var line = raw.trim();
+      if(line === '') continue;
+      var shown = line.length > 60 ? line.slice(0,58)+'…' : line;
+      var text = null; var m;
+
+      if(line.charAt(0) === '#'){
+        text = 'A comment — ignored when the code runs, just a note for humans.';
+      } else if((m = line.match(/^import\s+([\w.]+)/))){
+        text = 'Loads the "' + m[1] + '" toolbox so its functions can be used below.';
+      } else if((m = line.match(/^from\s+([\w.]+)\s+import/))){
+        text = 'Loads specific tools from the "' + m[1] + '" toolbox.';
+      } else if((m = line.match(/^def\s+(\w+)\s*\(([^)]*)\)\s*:/))){
+        text = 'Defines a new function called "' + m[1] + '"' + (m[2].trim() ? ' that takes in: ' + m[2] : ' (no inputs)') + '. Nothing runs yet — this just teaches the computer the recipe.';
+      } else if((m = line.match(/^for\s+(\w+)\s+in\s+range\(/))){
+        text = 'Repeats the indented lines below, counting with the variable "' + m[1] + '".';
+      } else if((m = line.match(/^for\s+(\w+)\s*(,\s*\w+)?\s+in\s+(.+):$/))){
+        text = 'Goes through each item in "' + m[3] + '", one at a time, calling it "' + m[1] + '".';
+      } else if((m = line.match(/^while\s+(.+):$/))){
+        text = 'Keeps repeating the indented lines below for as long as "' + m[1] + '" stays true.';
+      } else if(/^elif\s+.+:$/.test(line)){
+        text = 'Otherwise, checks another condition — only runs if the earlier "if" was false.';
+      } else if(/^else\s*:$/.test(line)){
+        text = 'Runs only if none of the conditions above were true.';
+      } else if((m = line.match(/^if\s+(.+):$/))){
+        text = 'Checks whether "' + m[1] + '" is true — if so, runs the indented lines below.';
+      } else if((m = line.match(/^return\s+(.*)$/))){
+        text = 'Sends the value "' + (m[1] || '(nothing)') + '" back out of the function and stops it.';
+      } else if(/^break$/.test(line)){
+        text = 'Immediately stops the closest loop.';
+      } else if(/^continue$/.test(line)){
+        text = 'Skips the rest of this loop round and jumps to the next one.';
+      } else if((m = line.match(/^print\((.*)\)$/))){
+        text = 'Displays "' + m[1] + '" on the screen as output.';
+      } else if((m = line.match(/^(\w+)\s*\+=\s*(.+)$/))){
+        text = 'Increases the variable "' + m[1] + '" by ' + m[2] + '.';
+      } else if((m = line.match(/^(\w+)\s*-=\s*(.+)$/))){
+        text = 'Decreases the variable "' + m[1] + '" by ' + m[2] + '.';
+      } else if((m = line.match(/^(\w+)\s*=\s*\{.*\}$/))){
+        text = 'Creates a dictionary (a set of labelled values) and stores it as "' + m[1] + '".';
+      } else if((m = line.match(/^(\w+)\s*=\s*\[.*\]$/))){
+        text = 'Creates a list of values and stores it as "' + m[1] + '".';
+      } else if((m = line.match(/^(\w+)\s*=\s*(.+)$/))){
+        text = 'Stores the value ' + m[2] + ' in a variable named "' + m[1] + '".';
+      } else if(/^\w+\(.*\)$/.test(line)){
+        text = 'Calls a function to do a piece of work — its result isn\'t saved to a variable here.';
+      } else {
+        text = 'Runs this line as part of the program above it.';
+      }
+      results.push({code: shown, text: text});
+    }
+    return results;
+  }
+
+  setupPythonRunner('python');
+  setupPythonRunner('ai');
+  setupPythonRunner('playground');
+
+  /* ============ MINI AI PROJECTS (20 tiny runnable programs) ============ */
+  var miniProjects = [
+    { cat:'🗣️ Chatbots & Language', title:'Keyword Chatbot',
+      desc:'A simple rule-based chatbot that replies based on keywords it spots in your message.',
+      tip:'Add a new "elif" rule for a keyword like "study" with your own reply, then run again.',
+      code:
+'def chatbot_reply(message):\n'+
+'    message = message.lower()\n'+
+'    if "hello" in message or "hi" in message:\n'+
+'        return "Hi there! How can I help you today?"\n'+
+'    elif "name" in message:\n'+
+'        return "I\'m ByteBot, your friendly practice chatbot!"\n'+
+'    elif "bye" in message:\n'+
+'        return "Goodbye! Keep coding!"\n'+
+'    elif "help" in message:\n'+
+'        return "Try asking me about my name, or just say hello!"\n'+
+'    else:\n'+
+'        return "Hmm, I don\'t understand that yet. Try \'hello\' or \'help\'."\n'+
+'\n'+
+'test_messages = [\n'+
+'    "Hello!",\n'+
+'    "What is your name?",\n'+
+'    "Can you help me?",\n'+
+'    "See you later, bye!",\n'+
+'    "What\'s the weather like?"\n'+
+']\n'+
+'\n'+
+'for msg in test_messages:\n'+
+'    print("You:", msg)\n'+
+'    print("Bot:", chatbot_reply(msg))\n'+
+'    print()'
+    },
+    { cat:'🗣️ Chatbots & Language', title:'Sentiment Analyzer',
+      desc:'Scores a sentence as Positive, Negative, or Neutral by counting positive and negative words.',
+      tip:'Add your own sentence to the "reviews" list and see how it scores.',
+      code:
+'positive_words = ["good", "great", "happy", "love", "awesome", "excellent", "fun"]\n'+
+'negative_words = ["bad", "sad", "hate", "terrible", "boring", "awful", "angry"]\n'+
+'\n'+
+'def analyze_sentiment(sentence):\n'+
+'    words = sentence.lower().split()\n'+
+'    score = 0\n'+
+'    for w in words:\n'+
+'        if w in positive_words:\n'+
+'            score += 1\n'+
+'        elif w in negative_words:\n'+
+'            score -= 1\n'+
+'    if score > 0:\n'+
+'        return "Positive", score\n'+
+'    elif score < 0:\n'+
+'        return "Negative", score\n'+
+'    else:\n'+
+'        return "Neutral", score\n'+
+'\n'+
+'reviews = [\n'+
+'    "This game is great and fun",\n'+
+'    "The movie was boring and terrible",\n'+
+'    "I feel okay about it",\n'+
+'    "I love this awesome app"\n'+
+']\n'+
+'\n'+
+'for r in reviews:\n'+
+'    mood, score = analyze_sentiment(r)\n'+
+'    print(r, "->", mood, "(score:", score, ")")'
+    },
+    { cat:'🗣️ Chatbots & Language', title:'Emoji Mood Detector',
+      desc:'Scans a message for emojis and reports the moods they represent.',
+      tip:'Add a new emoji and mood to the "mood_map" dictionary at the top.',
+      code:
+'mood_map = {\n'+
+'    "\uD83D\uDE00": "happy", "\uD83D\uDE22": "sad", "\uD83D\uDE21": "angry", "\uD83D\uDE34": "tired", "\uD83D\uDE0D": "loving"\n'+
+'}\n'+
+'\n'+
+'def detect_mood(text):\n'+
+'    found = []\n'+
+'    for ch in text:\n'+
+'        if ch in mood_map:\n'+
+'            found.append(mood_map[ch])\n'+
+'    if not found:\n'+
+'        return "no emoji mood detected"\n'+
+'    return ", ".join(found)\n'+
+'\n'+
+'messages = [\n'+
+'    "I am so happy today \uD83D\uDE00\uD83D\uDE00",\n'+
+'    "This is so sad \uD83D\uDE22",\n'+
+'    "I am \uD83D\uDE21 about the exam",\n'+
+'    "Feeling \uD83D\uDE34 after football"\n'+
+']\n'+
+'\n'+
+'for m in messages:\n'+
+'    print(m, "->", detect_mood(m))'
+    },
+    { cat:'🗣️ Chatbots & Language', title:'Markov Word Predictor',
+      desc:'Learns which words tend to follow each other in a training sentence, then generates a new one.',
+      tip:'Change "training_text" to a longer sentence about your favourite topic.',
+      code:
+'import random\n'+
+'\n'+
+'training_text = "i love python i love coding i love ai i love games"\n'+
+'words = training_text.split()\n'+
+'\n'+
+'next_word = {}\n'+
+'for i in range(len(words) - 1):\n'+
+'    current = words[i]\n'+
+'    nxt = words[i + 1]\n'+
+'    if current not in next_word:\n'+
+'        next_word[current] = []\n'+
+'    next_word[current].append(nxt)\n'+
+'\n'+
+'def predict_next(word):\n'+
+'    if word in next_word:\n'+
+'        return random.choice(next_word[word])\n'+
+'    return "(unknown word)"\n'+
+'\n'+
+'sentence = ["i"]\n'+
+'for step in range(6):\n'+
+'    sentence.append(predict_next(sentence[-1]))\n'+
+'\n'+
+'print("Learned patterns:", next_word)\n'+
+'print("Generated sentence:", " ".join(sentence))'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'Spam Message Detector',
+      desc:'Scores messages for "spammy" keywords and labels them Spam, Maybe spam, or Not spam.',
+      tip:'Change the threshold "score >= 2" to "score >= 1" and see more messages get flagged.',
+      code:
+'spam_words = ["free", "win", "prize", "click", "money", "offer"]\n'+
+'\n'+
+'def spam_score(message):\n'+
+'    message = message.lower()\n'+
+'    score = 0\n'+
+'    for w in spam_words:\n'+
+'        if w in message:\n'+
+'            score += 1\n'+
+'    return score\n'+
+'\n'+
+'messages = [\n'+
+'    "Win a FREE prize now, click here!",\n'+
+'    "Hey, are we still meeting at 5?",\n'+
+'    "Claim your money offer today",\n'+
+'    "Don\'t forget the homework"\n'+
+']\n'+
+'\n'+
+'for m in messages:\n'+
+'    score = spam_score(m)\n'+
+'    label = "SPAM" if score >= 2 else ("Maybe spam" if score == 1 else "Not spam")\n'+
+'    print(m, "->", label, "(score", score, ")")'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'Naive Bayes Spam Probability',
+      desc:'A tiny version of a real spam-filter algorithm — estimates spam probability from word frequency.',
+      tip:'Add a new sentence to "spam_examples" or "ham_examples" to retrain it.',
+      code:
+'spam_examples = ["win free prize", "free money now", "claim your prize"]\n'+
+'ham_examples = ["are we meeting today", "lunch at noon", "see you at school"]\n'+
+'\n'+
+'def word_counts(examples):\n'+
+'    counts = {}\n'+
+'    for line in examples:\n'+
+'        for w in line.split():\n'+
+'            counts[w] = counts.get(w, 0) + 1\n'+
+'    return counts\n'+
+'\n'+
+'spam_counts = word_counts(spam_examples)\n'+
+'ham_counts = word_counts(ham_examples)\n'+
+'\n'+
+'def spam_probability(message):\n'+
+'    words = message.lower().split()\n'+
+'    spam_score = 1\n'+
+'    ham_score = 1\n'+
+'    for w in words:\n'+
+'        spam_score = spam_score * (spam_counts.get(w, 0) + 1)\n'+
+'        ham_score = ham_score * (ham_counts.get(w, 0) + 1)\n'+
+'    total = spam_score + ham_score\n'+
+'    return round(spam_score / total * 100, 1)\n'+
+'\n'+
+'tests = ["free prize today", "meeting at school", "claim your free money"]\n'+
+'for t in tests:\n'+
+'    p = spam_probability(t)\n'+
+'    print(t, "-> spam probability:", p, "%")'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'K-Nearest-Neighbours Fruit Classifier',
+      desc:'Classifies a fruit as apple or orange by comparing it to the nearest examples it already knows.',
+      tip:'Add a new (weight, texture, label) row to "training_data".',
+      code:
+'import math\n'+
+'\n'+
+'training_data = [\n'+
+'    (150, 0, "apple"),\n'+
+'    (170, 0, "apple"),\n'+
+'    (130, 1, "orange"),\n'+
+'    (140, 1, "orange"),\n'+
+'    (120, 1, "orange"),\n'+
+'    (160, 0, "apple"),\n'+
+']\n'+
+'\n'+
+'def distance(a, b):\n'+
+'    return math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2)\n'+
+'\n'+
+'def classify(weight, texture, k=3):\n'+
+'    point = (weight, texture)\n'+
+'    distances = []\n'+
+'    for w, t, label in training_data:\n'+
+'        d = distance((w, t), point)\n'+
+'        distances.append((d, label))\n'+
+'    distances.sort(key=lambda x: x[0])\n'+
+'    nearest = distances[:k]\n'+
+'    votes = {}\n'+
+'    for d, label in nearest:\n'+
+'        votes[label] = votes.get(label, 0) + 1\n'+
+'    best = max(votes, key=lambda l: votes[l])\n'+
+'    return best\n'+
+'\n'+
+'print("Weight 145g, bumpy texture ->", classify(145, 1))\n'+
+'print("Weight 165g, smooth texture ->", classify(165, 0))'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'Student Grade Predictor',
+      desc:'Predicts a letter grade from attendance, homework, and test scores using weighted averages.',
+      tip:'Change the weights (0.2, 0.3, 0.5) — they must still add up to 1.0.',
+      code:
+'def predict_grade(attendance, homework, test_score):\n'+
+'    final_score = attendance*0.2 + homework*0.3 + test_score*0.5\n'+
+'    if final_score >= 90:\n'+
+'        grade = "A"\n'+
+'    elif final_score >= 75:\n'+
+'        grade = "B"\n'+
+'    elif final_score >= 60:\n'+
+'        grade = "C"\n'+
+'    else:\n'+
+'        grade = "D"\n'+
+'    return round(final_score, 1), grade\n'+
+'\n'+
+'students = [\n'+
+'    ("Asha", 95, 88, 92),\n'+
+'    ("Ravi", 70, 60, 55),\n'+
+'    ("Meera", 85, 90, 78),\n'+
+']\n'+
+'\n'+
+'for name, att, hw, test in students:\n'+
+'    score, grade = predict_grade(att, hw, test)\n'+
+'    print(name, "-> score:", score, " grade:", grade)'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'Loan Approval Decision System',
+      desc:'A rule-based decision system like the ones banks use for a first-pass loan check.',
+      tip:'Change the "credit_score < 600" rule to "< 650" and see who gets rejected now.',
+      code:
+'def loan_decision(income, credit_score, existing_loans):\n'+
+'    if credit_score < 600:\n'+
+'        return "Rejected: credit score too low"\n'+
+'    if existing_loans > 2:\n'+
+'        return "Rejected: too many existing loans"\n'+
+'    if income < 20000:\n'+
+'        return "Rejected: income too low"\n'+
+'    if credit_score >= 750 and income >= 50000:\n'+
+'        return "Approved: premium rate"\n'+
+'    return "Approved: standard rate"\n'+
+'\n'+
+'applicants = [\n'+
+'    ("Applicant A", 60000, 780, 1),\n'+
+'    ("Applicant B", 15000, 700, 0),\n'+
+'    ("Applicant C", 30000, 550, 1),\n'+
+'    ("Applicant D", 45000, 690, 3),\n'+
+']\n'+
+'\n'+
+'for name, income, score, loans in applicants:\n'+
+'    print(name, "->", loan_decision(income, score, loans))'
+    },
+    { cat:'🔎 Classifiers & Predictors', title:'Weather Mood Advisor',
+      desc:'Gives simple advice based on temperature and chance of rain — a mini rule-based AI.',
+      tip:'Change "rain_chance > 60" to "> 40" and see which days now need an umbrella.',
+      code:
+'def weather_advice(temp, rain_chance):\n'+
+'    if rain_chance > 60:\n'+
+'        return "Carry an umbrella!"\n'+
+'    elif temp > 35:\n'+
+'        return "Stay hydrated, it\'s hot!"\n'+
+'    elif temp < 15:\n'+
+'        return "Wear something warm!"\n'+
+'    else:\n'+
+'        return "Nice day for outdoor games!"\n'+
+'\n'+
+'days = [\n'+
+'    ("Monday", 38, 10),\n'+
+'    ("Tuesday", 22, 70),\n'+
+'    ("Wednesday", 12, 5),\n'+
+'    ("Thursday", 27, 20),\n'+
+']\n'+
+'\n'+
+'for day, temp, rain in days:\n'+
+'    print(day, "- Temp:", temp, "C, Rain chance:", rain, "% ->", weather_advice(temp, rain))'
+    },
+    { cat:'🎮 Games & Strategy', title:'Rock-Paper-Scissors Mind Reader',
+      desc:'A simple AI that studies your last move and tries to beat your pattern next time.',
+      tip:'Change the "player_moves" list to see the AI adapt to a different pattern.',
+      code:
+'import random\n'+
+'\n'+
+'history = []\n'+
+'\n'+
+'def ai_move(history):\n'+
+'    if len(history) == 0:\n'+
+'        return random.choice(["rock", "paper", "scissors"])\n'+
+'    last = history[-1]\n'+
+'    beats = {"rock": "paper", "paper": "scissors", "scissors": "rock"}\n'+
+'    return beats[last]\n'+
+'\n'+
+'def decide_winner(player, ai):\n'+
+'    if player == ai:\n'+
+'        return "Tie"\n'+
+'    beats = {"rock": "scissors", "paper": "rock", "scissors": "paper"}\n'+
+'    if beats[player] == ai:\n'+
+'        return "Player wins!"\n'+
+'    return "AI wins!"\n'+
+'\n'+
+'player_moves = ["rock", "rock", "paper", "scissors", "rock"]\n'+
+'\n'+
+'for move in player_moves:\n'+
+'    ai = ai_move(history)\n'+
+'    result = decide_winner(move, ai)\n'+
+'    print("Player:", move, "| AI:", ai, "->", result)\n'+
+'    history.append(move)'
+    },
+    { cat:'🎮 Games & Strategy', title:'Number Guessing AI',
+      desc:'The computer guesses your secret number using binary search — the same idea search engines use.',
+      tip:'Change "secret_number" to any value between 1 and 100 and count how few guesses it needs.',
+      code:
+'secret_number = 47\n'+
+'\n'+
+'low, high = 1, 100\n'+
+'guesses = 0\n'+
+'\n'+
+'while True:\n'+
+'    guess = (low + high) // 2\n'+
+'    guesses += 1\n'+
+'    print("AI guesses:", guess)\n'+
+'    if guess == secret_number:\n'+
+'        print("Found it in", guesses, "guesses!")\n'+
+'        break\n'+
+'    elif guess < secret_number:\n'+
+'        print("  -> too low")\n'+
+'        low = guess + 1\n'+
+'    else:\n'+
+'        print("  -> too high")\n'+
+'        high = guess - 1'
+    },
+    { cat:'🎮 Games & Strategy', title:'Tic-Tac-Toe Smart Move Picker',
+      desc:'Scans a Tic-Tac-Toe board for a winning move for "X", the way a simple game AI would.',
+      tip:'Change the board so "O" is about to win, then update find_winning_move(board, "O").',
+      code:
+'board = [\n'+
+'    "X", "O", "X",\n'+
+'    "O", "X", "O",\n'+
+'    " ", " ", " "\n'+
+']\n'+
+'\n'+
+'wins = [\n'+
+'    (0,1,2), (3,4,5), (6,7,8),\n'+
+'    (0,3,6), (1,4,7), (2,5,8),\n'+
+'    (0,4,8), (2,4,6)\n'+
+']\n'+
+'\n'+
+'def find_winning_move(board, player):\n'+
+'    for combo in wins:\n'+
+'        a, b, c = combo\n'+
+'        line = [board[a], board[b], board[c]]\n'+
+'        if line.count(player) == 2 and line.count(" ") == 1:\n'+
+'            empty_index = combo[line.index(" ")]\n'+
+'            return empty_index\n'+
+'    return None\n'+
+'\n'+
+'move = find_winning_move(board, "X")\n'+
+'if move is not None:\n'+
+'    print("X should play at position", move, "to win!")\n'+
+'else:\n'+
+'    print("No winning move found for X right now.")\n'+
+'\n'+
+'for row in range(0, 9, 3):\n'+
+'    print(board[row], board[row+1], board[row+2])'
+    },
+    { cat:'🎮 Games & Strategy', title:'Password Strength Checker',
+      desc:'Rates a password using simple rules — length, digits, capitals, and symbols.',
+      tip:'Add your own password string to the "passwords" list and see its rating.',
+      code:
+'def check_password(password):\n'+
+'    score = 0\n'+
+'    if len(password) >= 8:\n'+
+'        score += 1\n'+
+'    if any([ch.isdigit() for ch in password]):\n'+
+'        score += 1\n'+
+'    if any([ch.isupper() for ch in password]):\n'+
+'        score += 1\n'+
+'    if any([ch in "!@#$%^&*" for ch in password]):\n'+
+'        score += 1\n'+
+'\n'+
+'    if score == 4:\n'+
+'        return "Very strong"\n'+
+'    elif score == 3:\n'+
+'        return "Strong"\n'+
+'    elif score == 2:\n'+
+'        return "Medium"\n'+
+'    else:\n'+
+'        return "Weak"\n'+
+'\n'+
+'passwords = ["abc", "password1", "Passw0rd!", "Coding@2025"]\n'+
+'\n'+
+'for p in passwords:\n'+
+'    print(p, "->", check_password(p))'
+    },
+    { cat:'👁️ Vision & Patterns', title:'Image Brightness Classifier',
+      desc:'Treats a small grid of numbers as a black-and-white image and classifies it as bright or dark.',
+      tip:'Change some pixel numbers in the "image" grid and watch the average shift.',
+      code:
+'image = [\n'+
+'    [10, 20, 15, 200],\n'+
+'    [220, 210, 200, 230],\n'+
+'    [5, 8, 12, 6],\n'+
+'    [180, 190, 175, 200]\n'+
+']\n'+
+'\n'+
+'def average_brightness(image):\n'+
+'    total = 0\n'+
+'    count = 0\n'+
+'    for row in image:\n'+
+'        for pixel in row:\n'+
+'            total += pixel\n'+
+'            count += 1\n'+
+'    return total / count\n'+
+'\n'+
+'def classify_brightness(image):\n'+
+'    avg = average_brightness(image)\n'+
+'    if avg > 150:\n'+
+'        return "Bright image", avg\n'+
+'    elif avg > 80:\n'+
+'        return "Medium brightness", avg\n'+
+'    else:\n'+
+'        return "Dark image", avg\n'+
+'\n'+
+'label, avg = classify_brightness(image)\n'+
+'print("Average brightness:", round(avg, 1))\n'+
+'print("Classification:", label)'
+    },
+    { cat:'👁️ Vision & Patterns', title:'Rule-based Face Detector',
+      desc:'Simulates how early face detectors worked: scanning for two dark "eye-like" spots in a row.',
+      tip:'Change the eye_row values so only ONE spot is dark, and see detection fail.',
+      code:
+'face_region = [\n'+
+'    [200, 200, 200, 200, 200],\n'+
+'    [200, 30,  200, 30,  200],\n'+
+'    [200, 200, 200, 200, 200],\n'+
+'    [200, 200, 60,  200, 200],\n'+
+'    [200, 190, 190, 190, 200]\n'+
+']\n'+
+'\n'+
+'def looks_like_face(region):\n'+
+'    eye_row = region[1]\n'+
+'    dark_spots = [p for p in eye_row if p < 100]\n'+
+'    return len(dark_spots) >= 2\n'+
+'\n'+
+'def scan(region):\n'+
+'    if looks_like_face(region):\n'+
+'        return "Face-like pattern detected! (two dark eye spots found)"\n'+
+'    else:\n'+
+'        return "No face-like pattern found."\n'+
+'\n'+
+'print(scan(face_region))\n'+
+'for row in face_region:\n'+
+'    print(row)'
+    },
+    { cat:'👁️ Vision & Patterns', title:'Simple Linear Regression Line Fitter',
+      desc:'Fits a straight line through study-hours vs marks data, then predicts new marks — real machine learning math, from scratch.',
+      tip:'Add a new (hours, marks) pair to both lists to retrain the line.',
+      code:
+'hours_studied = [1, 2, 3, 4, 5]\n'+
+'marks_scored  = [35, 45, 55, 63, 75]\n'+
+'\n'+
+'n = len(hours_studied)\n'+
+'mean_x = sum(hours_studied) / n\n'+
+'mean_y = sum(marks_scored) / n\n'+
+'\n'+
+'numerator = 0\n'+
+'denominator = 0\n'+
+'for i in range(n):\n'+
+'    numerator += (hours_studied[i] - mean_x) * (marks_scored[i] - mean_y)\n'+
+'    denominator += (hours_studied[i] - mean_x) ** 2\n'+
+'\n'+
+'slope = numerator / denominator\n'+
+'intercept = mean_y - slope * mean_x\n'+
+'\n'+
+'def predict(hours):\n'+
+'    return slope * hours + intercept\n'+
+'\n'+
+'print("Learned line: marks =", round(slope, 2), "* hours +", round(intercept, 2))\n'+
+'print("Predicted marks for 6 hours of study:", round(predict(6), 1))\n'+
+'print("Predicted marks for 8 hours of study:", round(predict(8), 1))'
+    },
+    { cat:'🧬 Advanced & Fun', title:'Genetic Algorithm Word Evolver',
+      desc:'Evolves random letters into a target word through mutation and selection — the core idea behind genetic algorithms.',
+      tip:'Change "target" to a different short ALL-CAPS word and watch it evolve.',
+      code:
+'import random\n'+
+'\n'+
+'target = "AI"\n'+
+'alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"\n'+
+'\n'+
+'def random_word(length):\n'+
+'    return "".join([random.choice(alphabet) for i in range(length)])\n'+
+'\n'+
+'def fitness(word):\n'+
+'    score = 0\n'+
+'    for i in range(len(word)):\n'+
+'        if word[i] == target[i]:\n'+
+'            score += 1\n'+
+'    return score\n'+
+'\n'+
+'def mutate(word):\n'+
+'    pos = random.randint(0, len(word)-1)\n'+
+'    new_word = list(word)\n'+
+'    new_word[pos] = random.choice(alphabet)\n'+
+'    return "".join(new_word)\n'+
+'\n'+
+'current = random_word(len(target))\n'+
+'generation = 0\n'+
+'\n'+
+'while current != target and generation < 200:\n'+
+'    child = mutate(current)\n'+
+'    if fitness(child) >= fitness(current):\n'+
+'        current = child\n'+
+'    generation += 1\n'+
+'\n'+
+'print("Target word: ", target)\n'+
+'print("Evolved word:", current)\n'+
+'print("Generations needed:", generation)'
+    },
+    { cat:'🧬 Advanced & Fun', title:'Voice Command Matcher',
+      desc:'Matches spoken-style text to the closest known command by counting overlapping words.',
+      tip:'Add a new phrase and reply to the "commands" dictionary.',
+      code:
+'commands = {\n'+
+'    "play music": "Playing your favourite playlist",\n'+
+'    "set alarm": "Alarm has been set",\n'+
+'    "turn on lights": "Lights turned on",\n'+
+'    "what is the time": "It is 4:30 PM",\n'+
+'}\n'+
+'\n'+
+'def match_command(spoken_text):\n'+
+'    spoken_text = spoken_text.lower()\n'+
+'    best_match = None\n'+
+'    best_overlap = 0\n'+
+'    for command in commands:\n'+
+'        words_in_common = set(spoken_text.split()) & set(command.split())\n'+
+'        if len(words_in_common) > best_overlap:\n'+
+'            best_overlap = len(words_in_common)\n'+
+'            best_match = command\n'+
+'    if best_match and best_overlap > 0:\n'+
+'        return commands[best_match]\n'+
+'    return "Sorry, I did not understand that command."\n'+
+'\n'+
+'tests = [\n'+
+'    "please play music now",\n'+
+'    "can you set alarm for me",\n'+
+'    "turn on the lights",\n'+
+'    "tell me a joke"\n'+
+']\n'+
+'\n'+
+'for t in tests:\n'+
+'    print(t, "->", match_command(t))'
+    },
+    { cat:'🧬 Advanced & Fun', title:'Movie Recommender',
+      desc:'Recommends movies by matching your favourite genres against a small catalogue — the same basic idea as Netflix.',
+      tip:'Change "my_favorites" to ["comedy", "drama"] and see the recommendations change.',
+      code:
+'movies = [\n'+
+'    ("Space Quest", ["sci-fi", "adventure"]),\n'+
+'    ("Laugh Out Loud", ["comedy"]),\n'+
+'    ("Robo Wars", ["sci-fi", "action"]),\n'+
+'    ("The Great Bake", ["comedy", "drama"]),\n'+
+'    ("Silent Mystery", ["thriller", "drama"]),\n'+
+']\n'+
+'\n'+
+'def recommend(favorite_genres, movies):\n'+
+'    scored = []\n'+
+'    for title, genres in movies:\n'+
+'        overlap = len(set(favorite_genres) & set(genres))\n'+
+'        if overlap > 0:\n'+
+'            scored.append((overlap, title))\n'+
+'    scored.sort(reverse=True)\n'+
+'    return [title for score, title in scored]\n'+
+'\n'+
+'my_favorites = ["sci-fi", "action"]\n'+
+'results = recommend(my_favorites, movies)\n'+
+'\n'+
+'print("Because you like:", ", ".join(my_favorites))\n'+
+'print("We recommend:")\n'+
+'for movie in results:\n'+
+'    print(" -", movie)'
+    }
+  ];
+
+  (function buildMiniProjects(){
+    var wrap = document.getElementById('miniai-projects');
+    var jumpWrap = document.createElement('div');
+    jumpWrap.className = 'quickjump';
+    if(!wrap) return;
+    var lastCat = null;
+    miniProjects.forEach(function(proj, i){
+      var num = i+1;
+      var slug = 'mini' + num;
+      if(proj.cat !== lastCat){
+        var heading = document.createElement('div');
+        heading.className = 'cat-heading';
+        heading.textContent = proj.cat;
+        wrap.appendChild(heading);
+        lastCat = proj.cat;
+        var jlink = document.createElement('a');
+        jlink.href = '#proj-' + slug;
+        jlink.textContent = num + '. ' + proj.title;
+        jumpWrap.appendChild(jlink);
+      } else {
+        var jlink2 = document.createElement('a');
+        jlink2.href = '#proj-' + slug;
+        jlink2.textContent = num + '. ' + proj.title;
+        jumpWrap.appendChild(jlink2);
+      }
+
+      var card = document.createElement('div');
+      card.className = 'project-card';
+      card.id = 'proj-' + slug;
+
+      var head = document.createElement('div');
+      head.className = 'project-head';
+      head.innerHTML = '<span class="pnum">'+num+'</span><strong>'+proj.title+'</strong><div class="desc">'+proj.desc+'</div>';
+      card.appendChild(head);
+
+      var body = document.createElement('div');
+      body.className = 'project-body';
+
+      var ta = document.createElement('textarea');
+      ta.className = 'code-editor';
+      ta.setAttribute('data-editor', slug);
+      ta.setAttribute('spellcheck', 'false');
+      ta.value = proj.code;
+      body.appendChild(ta);
+
+      var runbar = document.createElement('div');
+      runbar.className = 'runbar';
+      runbar.innerHTML =
+        '<button class="run-btn go" style="background:var(--mp-dark);" data-run="'+slug+'">▶ Run</button>'+
+        '<button class="run-btn explain" data-explain="'+slug+'">🧠 Explain this code</button>'+
+        '<button class="run-btn reset" data-reset="'+slug+'">↺ Reset</button>';
+      body.appendChild(runbar);
+
+      var tip = document.createElement('div');
+      tip.className = 'try-tip';
+      tip.innerHTML = '<span style="color:var(--mp-dark);font-weight:800;">🔧 Try this:</span> ' + proj.tip;
+      body.appendChild(tip);
+
+      var label = document.createElement('div');
+      label.className = 'label';
+      label.style.cssText = 'font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 6px;';
+      label.textContent = 'Output';
+      body.appendChild(label);
+
+      var cons = document.createElement('div');
+      cons.className = 'console';
+      cons.setAttribute('data-console', slug);
+      cons.textContent = 'Click "Run" to see your output here…';
+      body.appendChild(cons);
+
+      var ebox = document.createElement('div');
+      ebox.className = 'explain-box';
+      ebox.setAttribute('data-explainbox', slug);
+      ebox.innerHTML = '<h4>🧠 Line-by-line walkthrough</h4><ol></ol>';
+      body.appendChild(ebox);
+
+      card.appendChild(body);
+      wrap.appendChild(card);
+    });
+    wrap.parentNode.insertBefore(jumpWrap, wrap);
+
+    miniProjects.forEach(function(proj, i){
+      setupPythonRunner('mini' + (i+1));
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
